@@ -8,6 +8,7 @@ import org.openstack4j.model.network.ExtraDhcpOptCreate;
  */
 public interface ExtraDhcpOptBuilder extends Builder<ExtraDhcpOptBuilder, ExtraDhcpOptCreate> {
 
+    /** @param optValue the value; null in a port update removes the option with the same name and IP version */
     ExtraDhcpOptBuilder optValue(String optValue);
 
     ExtraDhcpOptBuilder optName(String optName);

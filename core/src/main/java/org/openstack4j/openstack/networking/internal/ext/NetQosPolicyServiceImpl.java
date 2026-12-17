@@ -42,7 +42,7 @@ public class NetQosPolicyServiceImpl extends BaseNetworkingServices implements N
     public NetQosPolicy update(NetQosPolicyUpdate update) {
         Objects.requireNonNull(update, "netQosPolicy must not be null");
         Objects.requireNonNull(update.getId(), "netQosPolicy id must not be null");
-        return put(NeutronNetQosPolicy.class, uri("/qos/policies/%s", update.getId())).entity(update).execute();
+        return put(NeutronNetQosPolicy.class, uri("/qos/policies/%s", update.getId())).entity(update).execute(NeutronExecution.propagate404());
     }
 
     /**

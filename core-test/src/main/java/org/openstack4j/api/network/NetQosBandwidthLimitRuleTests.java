@@ -1,6 +1,7 @@
 package org.openstack4j.api.network;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import org.openstack4j.api.exceptions.ClientResponseException;
 import org.openstack4j.api.network.ext2.AbstractNetworkingExtTest;
 import org.openstack4j.model.common.ActionResponse;
 import org.openstack4j.model.network.ext.NetQosPolicyBandwidthLimitRule;
@@ -13,6 +14,7 @@ import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertFalse;
 import static org.testng.Assert.assertNotNull;
 import static org.testng.Assert.assertTrue;
+import static org.testng.Assert.expectThrows;
 
 /**
  * Test cases for (Neutron) qos policy bandwidth limit rule extension based Services
@@ -59,6 +61,23 @@ public class NetQosBandwidthLimitRuleTests extends AbstractNetworkingExtTest {
         assertEquals("egress", netQosPolicyBandwidthLimitRule.getDirectionValue());
         assertEquals(NetQosPolicyBandwidthLimitRule.Direction.egress, netQosPolicyBandwidthLimitRule.getDirection());
         expect("POST", "/qos/policies/policyId/bandwidth_limit_rules");
+    }
+
+    public void createAndUpdate404Raise() throws Exception {
+        NetQosPolicyBandwidthLimitRule rule = NeutronNetQosPolicyBandwidthLimitRule.builder().maxKbps(10000).build();
+        rule.setId("r1");
+        respondWith(404, "{\"NeutronError\": {\"message\": \"QoS policy p1 could not be found.\", \"type\": \"QosPolicyNotFound\"}}");
+        respondWith(404, "{\"NeutronError\": {\"message\": \"QoS policy p1 could not be found.\", \"type\": \"QosPolicyNotFound\"}}");
+
+        ClientResponseException create = expectThrows(ClientResponseException.class,
+                () -> osv3().networking().netQosPolicyBandwidthLimitRule().create("p1", rule));
+        ClientResponseException update = expectThrows(ClientResponseException.class,
+                () -> osv3().networking().netQosPolicyBandwidthLimitRule().update("p1", rule));
+
+        assertEquals(create.getStatus(), 404);
+        assertEquals(update.getStatus(), 404);
+        expect("POST", "/qos/policies/p1/bandwidth_limit_rules");
+        expect("PUT", "/qos/policies/p1/bandwidth_limit_rules/r1");
     }
 
     public void createBodyHasNoId() throws Exception {

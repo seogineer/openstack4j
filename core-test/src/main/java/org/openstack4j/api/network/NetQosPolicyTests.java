@@ -6,6 +6,7 @@ import java.util.List;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.openstack4j.api.AbstractTest;
+import org.openstack4j.api.Builders;
 import org.openstack4j.api.exceptions.ClientResponseException;
 import org.openstack4j.model.common.ActionResponse;
 import org.openstack4j.model.network.ext.NetQosPolicy;
@@ -66,6 +67,16 @@ public class NetQosPolicyTests extends AbstractTest {
 
         assertEquals(e.getStatus(), 404);
         assertTrue(e.getMessage().contains("The resource could not be found."), e.getMessage());
+    }
+
+    public void update404Raises() {
+        respondWith(404, "{\"NeutronError\": {\"message\": \"QoS policy p1 could not be found.\", \"type\": \"QosPolicyNotFound\"}}");
+
+        ClientResponseException e = expectThrows(ClientResponseException.class,
+                () -> osv3().networking().netQosPolicy().update(Builders.netQosPolicyUpdate().id("p1").name("x").build()));
+
+        assertEquals(e.getStatus(), 404);
+        assertTrue(e.getMessage().contains("QoS policy p1 could not be found."), e.getMessage());
     }
 
     public void createSchema() throws IOException {

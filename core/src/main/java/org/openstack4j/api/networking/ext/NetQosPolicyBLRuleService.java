@@ -35,14 +35,17 @@ public interface NetQosPolicyBLRuleService extends RestService {
      * @param policyId policy id
      * @param bandwidthLimitRule the net qos policy bandwidth limit rule to update
      * @return NetQosPolicyBandwidthLimitRule
+     * @throws org.openstack4j.api.exceptions.ResponseException with status 404 when the policy or the rule does not exist
      */
     NetQosPolicyBandwidthLimitRule update(String policyId, NetQosPolicyBandwidthLimitRule bandwidthLimitRule);
 
     /**
-     * Create the current network qos policy bandwidth limit rule for the current tenant back to defaults
+     * Creates a bandwidth limit rule in the qos policy
      *
      * @param policyId policy id
-     * @return NetQosPolicyBandwidthLimitRule the response object
+     * @param bandwidthLimitRule the rule to create
+     * @return the created rule
+     * @throws org.openstack4j.api.exceptions.ResponseException with status 404 when the policy does not exist
      */
     NetQosPolicyBandwidthLimitRule create(String policyId, NetQosPolicyBandwidthLimitRule bandwidthLimitRule);
 

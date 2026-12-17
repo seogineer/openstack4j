@@ -74,16 +74,16 @@ public class NetworkingExtensionsLiveTests {
     }
 
     public void discovery() {
-        Assert.assertTrue(os.networking().extensions().isEnabled("qos"));
         Assert.assertFalse(os.networking().serviceProviders().list().isEmpty());
         Assert.assertNotNull(os.networking().floatingip().listPools());
         Assert.assertTrue(os.networking().quotas().getDefault(projectId).getNetwork() != 0);
         Assert.assertNotNull(os.networking().quotas().getDetails(projectId).get("network").getLimit());
         Assert.assertFalse(os.networking().defaultSecurityGroupRules().list().isEmpty());
-        Assert.assertFalse(os.networking().qosRules().ruleTypes().isEmpty());
     }
 
     public void qosPolicyRules() {
+        requireExtension("qos");
+        Assert.assertFalse(os.networking().qosRules().ruleTypes().isEmpty());
         NetQosPolicy policy = os.networking().netQosPolicy().create(NeutronNetQosPolicy.builder().name("os4j-live-qos").build());
         try {
             QosDscpMarkingRule dscp = os.networking().qosRules().createDscpMarkingRule(policy.getId(), QosRuleOptions.dscpMarking(26));
@@ -97,6 +97,7 @@ public class NetworkingExtensionsLiveTests {
 
     /** update(...) must not clear the caller's id: the same objects are sent twice. */
     public void qosPolicyUpdateTwiceKeepsId() {
+        requireExtension("qos");
         NetQosPolicy policy = os.networking().netQosPolicy().create(NeutronNetQosPolicy.builder().name("os4j-live-qos-update").build());
         try {
             NetQosPolicyUpdate update = Builders.netQosPolicyUpdate().id(policy.getId()).description("os4j-live-desc").build();
@@ -204,6 +205,12 @@ public class NetworkingExtensionsLiveTests {
                 Assert.assertEquals(again.getExtraDhcpOpts().size(), 1);
                 Assert.assertEquals(again.getExtraDhcpOpts().get(0).getOptValue(), "pxelinux.0");
                 Assert.assertEquals(again.getExtraDhcpOpts().get(0).getIpVersion(), Integer.valueOf(4));
+
+                Port removal = Builders.port().name("os4j-live-dhcpopt")
+                        .extraDhcpOpt(Builders.extraDhcpOpt().optName("bootfile-name").optValue(null).build()).build();
+                removal.setId(created.getId());
+                os.networking().port().update(removal);
+                Assert.assertTrue(os.networking().port().get(created.getId()).getExtraDhcpOpts().isEmpty());
             } finally {
                 Assert.assertTrue(os.networking().port().delete(created.getId()).isSuccess());
             }
