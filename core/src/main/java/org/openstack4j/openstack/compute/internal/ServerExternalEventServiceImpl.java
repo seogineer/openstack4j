@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.Objects;
 
 import org.openstack4j.api.compute.ServerExternalEventService;
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.model.compute.ExternalEvent;
 import org.openstack4j.model.compute.ExternalEventCreate;
 import org.openstack4j.openstack.compute.domain.JsonBody;
@@ -39,6 +40,6 @@ public class ServerExternalEventServiceImpl extends BaseComputeServices implemen
         }
         return post(NovaExternalEvent.NovaExternalEvents.class, uri("/os-server-external-events"))
                 .entity(JsonBody.of(Collections.singletonMap("events", body)))
-                .execute().getList();
+                .execute(ExecutionOptions.propagate404()).getList();
     }
 }

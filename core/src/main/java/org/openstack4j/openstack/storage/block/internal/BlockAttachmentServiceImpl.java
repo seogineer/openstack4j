@@ -25,13 +25,13 @@ public class BlockAttachmentServiceImpl extends BaseBlockStorageServices impleme
     @Override
     public List<? extends VolumeAttachmentRecord> list(AttachmentListOptions options) {
         requireMicroVersion("Attachments", V(27));
-        return get(Attachments.class, uri("/attachments")).params(options.toQueryParams()).execute().getList();
+        return get(Attachments.class, uri("/attachments")).params(options.toQueryParams()).execute(ExecutionOptions.propagate404()).getList();
     }
 
     @Override
     public List<? extends VolumeAttachmentRecord> listDetail(AttachmentListOptions options) {
         requireMicroVersion("Attachments", V(27));
-        return get(Attachments.class, uri("/attachments/detail")).params(options.toQueryParams()).execute().getList();
+        return get(Attachments.class, uri("/attachments/detail")).params(options.toQueryParams()).execute(ExecutionOptions.propagate404()).getList();
     }
 
     @Override

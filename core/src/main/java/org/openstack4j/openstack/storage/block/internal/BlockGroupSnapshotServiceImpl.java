@@ -27,13 +27,13 @@ public class BlockGroupSnapshotServiceImpl extends BaseBlockStorageServices impl
     @Override
     public List<? extends VolumeGroupSnapshot> list(GroupSnapshotListOptions options) {
         requireOptions(options);
-        return get(GroupSnapshots.class, uri("/group_snapshots")).params(options.toQueryParams()).execute().getList();
+        return get(GroupSnapshots.class, uri("/group_snapshots")).params(options.toQueryParams()).execute(ExecutionOptions.propagate404()).getList();
     }
 
     @Override
     public List<? extends VolumeGroupSnapshot> listDetail(GroupSnapshotListOptions options) {
         requireOptions(options);
-        return get(GroupSnapshots.class, uri("/group_snapshots/detail")).params(options.toQueryParams()).execute().getList();
+        return get(GroupSnapshots.class, uri("/group_snapshots/detail")).params(options.toQueryParams()).execute(ExecutionOptions.propagate404()).getList();
     }
 
     private void requireOptions(GroupSnapshotListOptions options) {

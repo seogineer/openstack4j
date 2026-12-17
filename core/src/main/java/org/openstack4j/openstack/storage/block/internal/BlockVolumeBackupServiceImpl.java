@@ -148,7 +148,7 @@ public class BlockVolumeBackupServiceImpl extends BaseBlockStorageServices imple
     @Override
     public BackupRecord exportRecord(String backupId) {
         Objects.requireNonNull(backupId);
-        return get(CinderBackupRecord.class, uri("/backups/%s/export_record", backupId)).execute();
+        return get(CinderBackupRecord.class, uri("/backups/%s/export_record", backupId)).execute(ExecutionOptions.propagate404());
     }
 
     @Override

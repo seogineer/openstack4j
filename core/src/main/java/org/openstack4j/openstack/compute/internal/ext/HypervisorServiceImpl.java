@@ -1,5 +1,6 @@
 package org.openstack4j.openstack.compute.internal.ext;
 
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.openstack.internal.microversion.MicroVersions;
 
 import org.openstack4j.model.compute.ext.HypervisorListOptions;
@@ -58,7 +59,7 @@ public class HypervisorServiceImpl extends BaseComputeServices implements Hyperv
 
     @Override
     public List<? extends Hypervisor> listSummary() {
-        return get(Hypervisors.class, "/os-hypervisors").execute().getList();
+        return get(Hypervisors.class, "/os-hypervisors").execute(ExecutionOptions.propagate404()).getList();
     }
 
     @Override

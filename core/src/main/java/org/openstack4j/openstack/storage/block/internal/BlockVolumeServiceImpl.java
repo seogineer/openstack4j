@@ -335,7 +335,7 @@ public class BlockVolumeServiceImpl extends BaseBlockStorageServices implements 
     @Override
     public VolumeSummary summary() {
         requireMicroVersion("Volume summary", V(12));
-        return get(CinderVolumeSummary.class, uri("/volumes/summary")).execute();
+        return get(CinderVolumeSummary.class, uri("/volumes/summary")).execute(ExecutionOptions.propagate404());
     }
 
     @Override
@@ -343,7 +343,7 @@ public class BlockVolumeServiceImpl extends BaseBlockStorageServices implements 
         Objects.requireNonNull(options);
         requireMicroVersion("Volume summary", V(12));
         requireOptions("Volume summary filters", options);
-        return get(CinderVolumeSummary.class, uri("/volumes/summary")).params(options.toQueryParams()).execute();
+        return get(CinderVolumeSummary.class, uri("/volumes/summary")).params(options.toQueryParams()).execute(ExecutionOptions.propagate404());
     }
 
     @Override
@@ -365,7 +365,7 @@ public class BlockVolumeServiceImpl extends BaseBlockStorageServices implements 
     @Override
     public Map<String, String> metadata(String volumeId) {
         Objects.requireNonNull(volumeId);
-        CinderMetadata result = get(CinderMetadata.class, uri("/volumes/%s/metadata", volumeId)).execute();
+        CinderMetadata result = get(CinderMetadata.class, uri("/volumes/%s/metadata", volumeId)).execute(ExecutionOptions.propagate404());
         return result == null ? Collections.emptyMap() : result.getMetadata();
     }
 

@@ -24,13 +24,13 @@ public class BlockManageableVolumeServiceImpl extends BaseBlockStorageServices i
     @Override
     public List<? extends ManageableVolume> list(ManageableListOptions options) {
         requireOptions(options);
-        return get(ManageableVolumes.class, uri("/manageable_volumes")).params(options.toQueryParams()).execute().getList();
+        return get(ManageableVolumes.class, uri("/manageable_volumes")).params(options.toQueryParams()).execute(ExecutionOptions.propagate404()).getList();
     }
 
     @Override
     public List<? extends ManageableVolume> listDetail(ManageableListOptions options) {
         requireOptions(options);
-        return get(ManageableVolumes.class, uri("/manageable_volumes/detail")).params(options.toQueryParams()).execute().getList();
+        return get(ManageableVolumes.class, uri("/manageable_volumes/detail")).params(options.toQueryParams()).execute(ExecutionOptions.propagate404()).getList();
     }
 
     private void requireOptions(ManageableListOptions options) {

@@ -20,7 +20,7 @@ public class ServiceProviderServiceImpl extends BaseIdentityServices implements 
         return PROVIDERS + "/" + Objects.requireNonNull(id);
     }
 
-    @Override public List<? extends ServiceProvider> list() { return get(ServiceProviders.class, PROVIDERS).execute().getList(); }
+    @Override public List<? extends ServiceProvider> list() { return get(ServiceProviders.class, PROVIDERS).execute(ExecutionOptions.propagate404()).getList(); }
     @Override public ServiceProvider get(String id) { return get(KeystoneServiceProvider.class, provider(id)).execute(); }
 
     @Override

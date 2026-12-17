@@ -36,7 +36,7 @@ public class EndpointFilterServiceImpl extends BaseIdentityServices implements E
         return body;
     }
 
-    @Override public List<? extends EndpointGroup> listEndpointGroups() { return get(EndpointGroups.class, "/OS-EP-FILTER/endpoint_groups").execute().getList(); }
+    @Override public List<? extends EndpointGroup> listEndpointGroups() { return get(EndpointGroups.class, "/OS-EP-FILTER/endpoint_groups").execute(ExecutionOptions.propagate404()).getList(); }
     @Override public EndpointGroup getEndpointGroup(String id) { return get(KeystoneEndpointGroup.class, GROUPS, id(id)).execute(); }
     @Override public ActionResponse checkEndpointGroup(String id) { return head(ActionResponse.class, GROUPS, id(id)).execute(); }
 
@@ -52,16 +52,16 @@ public class EndpointFilterServiceImpl extends BaseIdentityServices implements E
     }
 
     @Override public ActionResponse deleteEndpointGroup(String id) { return deleteWithResponse(GROUPS, id(id)).execute(); }
-    @Override public List<? extends Endpoint> endpointGroupEndpoints(String eg) { return get(Endpoints.class, GROUPS, id(eg), "/endpoints").execute().getList(); }
-    @Override public List<? extends Project> endpointGroupProjects(String eg) { return get(Projects.class, GROUPS, id(eg), "/projects").execute().getList(); }
+    @Override public List<? extends Endpoint> endpointGroupEndpoints(String eg) { return get(Endpoints.class, GROUPS, id(eg), "/endpoints").execute(ExecutionOptions.propagate404()).getList(); }
+    @Override public List<? extends Project> endpointGroupProjects(String eg) { return get(Projects.class, GROUPS, id(eg), "/projects").execute(ExecutionOptions.propagate404()).getList(); }
     @Override public ActionResponse addProjectToEndpointGroup(String eg, String p) { return put(ActionResponse.class, GROUPS, id(eg), "/projects/", id(p)).execute(); }
     @Override public ActionResponse checkProjectInEndpointGroup(String eg, String p) { return head(ActionResponse.class, GROUPS, id(eg), "/projects/", id(p)).execute(); }
     @Override public ActionResponse removeProjectFromEndpointGroup(String eg, String p) { return deleteWithResponse(GROUPS, id(eg), "/projects/", id(p)).execute(); }
     @Override public Project getProjectEndpointGroup(String eg, String p) { return get(KeystoneProject.class, GROUPS, id(eg), "/projects/", id(p)).execute(); }
-    @Override public List<? extends EndpointGroup> projectEndpointGroups(String p) { return get(EndpointGroups.class, PROJECTS, id(p), "/endpoint_groups").execute().getList(); }
-    @Override public List<? extends Endpoint> projectEndpoints(String p) { return get(Endpoints.class, PROJECTS, id(p), "/endpoints").execute().getList(); }
+    @Override public List<? extends EndpointGroup> projectEndpointGroups(String p) { return get(EndpointGroups.class, PROJECTS, id(p), "/endpoint_groups").execute(ExecutionOptions.propagate404()).getList(); }
+    @Override public List<? extends Endpoint> projectEndpoints(String p) { return get(Endpoints.class, PROJECTS, id(p), "/endpoints").execute(ExecutionOptions.propagate404()).getList(); }
     @Override public ActionResponse addEndpointToProject(String p, String e) { return put(ActionResponse.class, PROJECTS, id(p), "/endpoints/", id(e)).execute(); }
     @Override public ActionResponse checkEndpointInProject(String p, String e) { return head(ActionResponse.class, PROJECTS, id(p), "/endpoints/", id(e)).execute(); }
     @Override public ActionResponse removeEndpointFromProject(String p, String e) { return deleteWithResponse(PROJECTS, id(p), "/endpoints/", id(e)).execute(); }
-    @Override public List<? extends Project> endpointProjects(String e) { return get(Projects.class, "/OS-EP-FILTER/endpoints/", id(e), "/projects").execute().getList(); }
+    @Override public List<? extends Project> endpointProjects(String e) { return get(Projects.class, "/OS-EP-FILTER/endpoints/", id(e), "/projects").execute(ExecutionOptions.propagate404()).getList(); }
 }

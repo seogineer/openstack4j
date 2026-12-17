@@ -16,13 +16,13 @@ public class ApplicationCredentialServiceImpl extends BaseIdentityServices imple
 
     @Override
     public List<? extends ApplicationCredential> list(String userId) {
-        return get(ApplicationCredentials.class, uri("/users/%s/application_credentials", Objects.requireNonNull(userId))).execute().getList();
+        return get(ApplicationCredentials.class, uri("/users/%s/application_credentials", Objects.requireNonNull(userId))).execute(ExecutionOptions.propagate404()).getList();
     }
 
     @Override
     public List<? extends ApplicationCredential> list(String userId, String name) {
         return get(ApplicationCredentials.class, uri("/users/%s/application_credentials", Objects.requireNonNull(userId)))
-                .param("name", Objects.requireNonNull(name)).execute().getList();
+                .param("name", Objects.requireNonNull(name)).execute(ExecutionOptions.propagate404()).getList();
     }
 
     @Override

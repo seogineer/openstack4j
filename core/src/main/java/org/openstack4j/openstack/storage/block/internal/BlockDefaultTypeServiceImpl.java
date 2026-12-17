@@ -23,7 +23,7 @@ public class BlockDefaultTypeServiceImpl extends BaseBlockStorageServices implem
     @Override
     public List<? extends DefaultVolumeType> list() {
         requireMicroVersion("Default volume types", V(62));
-        return get(DefaultVolumeTypes.class, uri("/default-types")).execute().getList();
+        return get(DefaultVolumeTypes.class, uri("/default-types")).execute(ExecutionOptions.propagate404()).getList();
     }
 
     @Override

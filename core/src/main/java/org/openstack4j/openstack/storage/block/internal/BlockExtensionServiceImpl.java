@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.model.common.ActionResponse;
 import org.openstack4j.openstack.internal.microversion.JsonBody;
 import org.openstack4j.openstack.internal.microversion.MicroVersions;
@@ -20,6 +21,6 @@ public class BlockExtensionServiceImpl extends BaseBlockStorageServices implemen
 
     @Override
     public List<? extends BlockExtension> list() {
-        return get(Extensions.class, uri("/extensions")).execute().getList();
+        return get(Extensions.class, uri("/extensions")).execute(ExecutionOptions.propagate404()).getList();
     }
 }

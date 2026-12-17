@@ -56,9 +56,9 @@ public class AlarmTests extends AbstractTest {
     public void voidWritesRaise404() throws InterruptedException {
         TelemetryService telemetry = osv3().telemetry();
         new NotFoundCalls()
-                .add("alarms.update", () -> telemetry.alarms().update("a1", new CeilometerAlarm()))
-                .add("aodh alarms.update", () -> Apis.get(AlarmAodhService.class).update("a1", new CeilometerAlarm()))
-                .add("meters.putSamples", () -> telemetry.meters().putSamples(Collections.emptyList(), "cpu"))
+                .addVoid("alarms.update", () -> telemetry.alarms().update("a1", new CeilometerAlarm()))
+                .addVoid("aodh alarms.update", () -> Apis.get(AlarmAodhService.class).update("a1", new CeilometerAlarm()))
+                .addVoid("meters.putSamples", () -> telemetry.meters().putSamples(Collections.emptyList(), "cpu"))
                 .assertAllRaise(server);
     }
 

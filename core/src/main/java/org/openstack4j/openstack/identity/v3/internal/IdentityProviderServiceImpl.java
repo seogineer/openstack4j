@@ -28,7 +28,7 @@ public class IdentityProviderServiceImpl extends BaseIdentityServices implements
         return idp(idpId) + "/protocols/" + Objects.requireNonNull(protocolId);
     }
 
-    @Override public List<? extends IdentityProvider> list() { return get(IdentityProviders.class, IDPS).execute().getList(); }
+    @Override public List<? extends IdentityProvider> list() { return get(IdentityProviders.class, IDPS).execute(ExecutionOptions.propagate404()).getList(); }
     @Override public IdentityProvider get(String id) { return get(KeystoneIdentityProvider.class, idp(id)).execute(); }
 
     @Override
@@ -42,7 +42,7 @@ public class IdentityProviderServiceImpl extends BaseIdentityServices implements
     }
 
     @Override public ActionResponse delete(String id) { return deleteWithResponse(idp(id)).execute(); }
-    @Override public List<? extends FederationProtocol> protocols(String idpId) { return get(Protocols.class, idp(idpId) + "/protocols").execute().getList(); }
+    @Override public List<? extends FederationProtocol> protocols(String idpId) { return get(Protocols.class, idp(idpId) + "/protocols").execute(ExecutionOptions.propagate404()).getList(); }
     @Override public FederationProtocol getProtocol(String idpId, String protocolId) { return get(KeystoneFederationProtocol.class, protocol(idpId, protocolId)).execute(); }
 
     @Override

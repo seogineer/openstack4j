@@ -1,5 +1,6 @@
 package org.openstack4j.openstack.identity.v3.internal;
 
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.openstack.identity.v3.domain.KeystoneAccessRule.AccessRules;
 import org.openstack4j.openstack.identity.v3.domain.KeystoneAccessRule;
 import org.openstack4j.model.identity.v3.AccessRule;
@@ -173,7 +174,7 @@ public class UserServiceImpl extends BaseIdentityServices implements UserService
 
     @Override
     public List<? extends AccessRule> accessRules(String userId) {
-        return get(AccessRules.class, uri("/users/%s/access_rules", Objects.requireNonNull(userId))).execute().getList();
+        return get(AccessRules.class, uri("/users/%s/access_rules", Objects.requireNonNull(userId))).execute(ExecutionOptions.propagate404()).getList();
     }
 
     @Override

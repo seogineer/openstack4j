@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Objects;
 
 import org.openstack4j.api.storage.BlockMessageService;
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.model.common.ActionResponse;
 import org.openstack4j.model.storage.block.VolumeMessage;
 import org.openstack4j.model.storage.block.options.MessageListOptions;
@@ -26,7 +27,7 @@ public class BlockMessageServiceImpl extends BaseBlockStorageServices implements
         requireMicroVersion("Messages", V(3));
         if (options.getRequiredMicroVersion() != null)
             requireMicroVersion("Message list options " + options.toQueryParams().keySet(), MicroVersions.parse(options.getRequiredMicroVersion()));
-        return get(Messages.class, uri("/messages")).params(options.toQueryParams()).execute().getList();
+        return get(Messages.class, uri("/messages")).params(options.toQueryParams()).execute(ExecutionOptions.propagate404()).getList();
     }
 
     @Override

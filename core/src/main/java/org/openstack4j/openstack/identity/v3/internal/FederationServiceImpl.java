@@ -11,6 +11,7 @@ import org.openstack4j.api.identity.v3.IdentityProviderService;
 import org.openstack4j.api.identity.v3.MappingService;
 import org.openstack4j.api.identity.v3.ServiceProviderService;
 import org.openstack4j.core.transport.ClientConstants;
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.core.transport.HttpResponse;
 import org.openstack4j.model.identity.v3.Domain;
 import org.openstack4j.model.identity.v3.Project;
@@ -25,8 +26,8 @@ public class FederationServiceImpl extends BaseIdentityServices implements Feder
     @Override public IdentityProviderService identityProviders() { return Apis.get(IdentityProviderService.class); }
     @Override public MappingService mappings() { return Apis.get(MappingService.class); }
     @Override public ServiceProviderService serviceProviders() { return Apis.get(ServiceProviderService.class); }
-    @Override public List<? extends Project> projects() { return get(Projects.class, "/OS-FEDERATION/projects").execute().getList(); }
-    @Override public List<? extends Domain> domains() { return get(Domains.class, "/OS-FEDERATION/domains").execute().getList(); }
+    @Override public List<? extends Project> projects() { return get(Projects.class, "/OS-FEDERATION/projects").execute(ExecutionOptions.propagate404()).getList(); }
+    @Override public List<? extends Domain> domains() { return get(Domains.class, "/OS-FEDERATION/domains").execute(ExecutionOptions.propagate404()).getList(); }
 
     @Override
     public String saml2Metadata() {

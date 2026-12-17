@@ -25,7 +25,7 @@ public class MappingServiceImpl extends BaseIdentityServices implements MappingS
         return JsonBody.of("mapping", Collections.singletonMap("rules", Objects.requireNonNull(rules)));
     }
 
-    @Override public List<? extends Mapping> list() { return get(Mappings.class, MAPPINGS).execute().getList(); }
+    @Override public List<? extends Mapping> list() { return get(Mappings.class, MAPPINGS).execute(ExecutionOptions.propagate404()).getList(); }
     @Override public Mapping get(String id) { return get(KeystoneMapping.class, mapping(id)).execute(); }
     @Override public Mapping create(String id, List<Map<String, Object>> rules) { return put(KeystoneMapping.class, mapping(id)).entity(rules(rules)).execute(ExecutionOptions.propagate404()); }
     @Override public Mapping update(String id, List<Map<String, Object>> rules) { return patch(KeystoneMapping.class, mapping(id)).entity(rules(rules)).execute(ExecutionOptions.propagate404()); }

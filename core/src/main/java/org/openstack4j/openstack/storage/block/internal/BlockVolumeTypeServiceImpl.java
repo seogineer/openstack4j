@@ -24,14 +24,14 @@ import org.openstack4j.openstack.storage.block.domain.CinderVolumeTypeAccess.Vol
 
 public class BlockVolumeTypeServiceImpl extends BaseBlockStorageServices implements BlockVolumeTypeService {
 
-    @Override public List<? extends VolumeType> list() { return get(VolumeTypes.class, uri("/types")).execute().getList(); }
+    @Override public List<? extends VolumeType> list() { return get(VolumeTypes.class, uri("/types")).execute(ExecutionOptions.propagate404()).getList(); }
 
     @Override
     public List<? extends VolumeType> list(VolumeTypeListOptions options) {
         Objects.requireNonNull(options);
         if (options.getRequiredMicroVersion() != null)
             requireMicroVersion("Volume type list filters " + options.toQueryParams().keySet(), MicroVersions.parse(options.getRequiredMicroVersion()));
-        return get(VolumeTypes.class, uri("/types")).params(options.toQueryParams()).execute().getList();
+        return get(VolumeTypes.class, uri("/types")).params(options.toQueryParams()).execute(ExecutionOptions.propagate404()).getList();
     }
 
     @Override public VolumeType get(String id) { return get(CinderVolumeType.class, uri("/types/%s", Objects.requireNonNull(id))).execute(); }
@@ -52,7 +52,7 @@ public class BlockVolumeTypeServiceImpl extends BaseBlockStorageServices impleme
 
     @Override
     public Map<String, String> extraSpecs(String id) {
-        CinderExtraSpecs specs = get(CinderExtraSpecs.class, uri("/types/%s/extra_specs", Objects.requireNonNull(id))).execute();
+        CinderExtraSpecs specs = get(CinderExtraSpecs.class, uri("/types/%s/extra_specs", Objects.requireNonNull(id))).execute(ExecutionOptions.propagate404());
         return specs == null || specs.getExtraSpecs() == null ? Collections.emptyMap() : specs.getExtraSpecs();
     }
 
@@ -92,7 +92,7 @@ public class BlockVolumeTypeServiceImpl extends BaseBlockStorageServices impleme
                 .entity(JsonBody.of("removeProjectAccess", Collections.singletonMap("project", Objects.requireNonNull(projectId)))).execute();
     }
 
-    @Override public List<? extends VolumeTypeAccess> listProjectAccess(String id) { return get(VolumeTypeAccesses.class, uri("/types/%s/os-volume-type-access", Objects.requireNonNull(id))).execute().getList(); }
+    @Override public List<? extends VolumeTypeAccess> listProjectAccess(String id) { return get(VolumeTypeAccesses.class, uri("/types/%s/os-volume-type-access", Objects.requireNonNull(id))).execute(ExecutionOptions.propagate404()).getList(); }
     @Override public VolumeTypeEncryption encryption(String id) { return get(CinderVolumeTypeEncryptionFetch.class, uri("/types/%s/encryption", Objects.requireNonNull(id))).execute(); }
 
     @Override

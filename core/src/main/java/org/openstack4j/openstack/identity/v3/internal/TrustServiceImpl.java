@@ -21,13 +21,13 @@ public class TrustServiceImpl extends BaseIdentityServices implements TrustServi
 
     @Override
     public List<? extends Trust> list() {
-        return get(Trusts.class, TRUSTS).execute().getList();
+        return get(Trusts.class, TRUSTS).execute(ExecutionOptions.propagate404()).getList();
     }
 
     @Override
     public List<? extends Trust> list(String trustorUserId, String trusteeUserId) {
         return get(Trusts.class, TRUSTS).param(trustorUserId != null, "trustor_user_id", trustorUserId)
-                .param(trusteeUserId != null, "trustee_user_id", trusteeUserId).execute().getList();
+                .param(trusteeUserId != null, "trustee_user_id", trusteeUserId).execute(ExecutionOptions.propagate404()).getList();
     }
 
     @Override
@@ -47,7 +47,7 @@ public class TrustServiceImpl extends BaseIdentityServices implements TrustServi
 
     @Override
     public List<? extends Role> roles(String trustId) {
-        return get(Roles.class, TRUSTS, "/", Objects.requireNonNull(trustId), "/roles").execute().getList();
+        return get(Roles.class, TRUSTS, "/", Objects.requireNonNull(trustId), "/roles").execute(ExecutionOptions.propagate404()).getList();
     }
 
     @Override

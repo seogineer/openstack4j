@@ -281,7 +281,7 @@ sed -i -E \
 
 # 4.17 → 4.18
 
-아래 메서드는 404 응답에 `null`·빈 Map·빈 목록 대신 상태 404 의 `ResponseException` 을 던집니다. 결과가 비었는지 검사하던 코드는 예외를 처리하도록 바꾸세요.
+아래 생성·수정·동작 메서드는 404 응답에 `null`·빈 Map·빈 목록 대신 상태 404 의 `ResponseException` 을 던집니다. 결과가 비었는지 검사하던 코드는 예외를 처리하도록 바꾸세요.
 
 - Cinder(`blockStorage()`):
   - `volumes()`: `setMetadata`·`replaceMetadata`·`updateMetadataItem`·`imageMetadata`·`setImageMetadata`·`initializeConnection`
@@ -292,12 +292,29 @@ sed -i -E \
   - `attachments()`·`qosSpecs()`: `create`·`update`, `volumeTransfers()`: `create`·`accept`
   - `manageableVolumes().manage`, `manageableSnapshots().manage`, `clusters()`: `enable`·`disable`, `defaultTypes().set`, `quotaSets().updateQuotaClass`, `services().getLog`, `workers().cleanup`
 - Keystone(`identity()`, v3):
-  - `applicationCredentials().create`, `trusts().create`, `domains()`: `createConfig`·`updateConfig`, `projects().replaceTags`, `roles().createImpliedRole`
-  - `endpointFilter()`: `createEndpointGroup`·`updateEndpointGroup`, `limits().update`, `registeredLimits().update`
+  - `applicationCredentials().create`, `trusts().create`, `domains()`: `createConfig`·`updateConfig`·`updateConfigGroup`·`updateConfigOption`, `projects().replaceTags`, `roles().createImpliedRole`
+  - `endpointFilter()`: `createEndpointGroup`·`updateEndpointGroup`, `limits()`·`registeredLimits()` 의 `create`·`update`
   - `federation()`: `identityProviders()` 의 `create`·`update`·`createProtocol`·`updateProtocol`, `mappings()`·`serviceProviders()` 의 `create`·`update`
   - `oauth1()`: `createConsumer`·`updateConsumer`·`authorize`, `oauth2().token`
-- Nova(`compute()`): `servers()`: `setMetadata`·`remoteConsole`·`updatePinnedAvailabilityZone`·`attachShare`, `servers().interfaces().attachToNetwork`, `services()`: `update`·`disableWithReason`, `assistedVolumeSnapshots().create`
+- Nova(`compute()`): `servers()`: `setMetadata`·`remoteConsole`·`updatePinnedAvailabilityZone`·`attachShare`, `servers().interfaces().attachToNetwork`, `services()`: `update`·`disableWithReason`, `assistedVolumeSnapshots().create`, `serverExternalEvents().create`(대상 서버가 하나도 없을 때)
 - Neutron: `floatingip().portForwarding().update`
 - 알람 `update`(Ceilometer·Aodh)와 `telemetry().meters().putSamples` 는 이전에 404 를 무시했습니다. Murano `actions().cast` 는 이전에 `NullPointerException` 이었습니다.
 
 Heat `templates().validateTemplate(...)`·`validateTemplateByURL(...)` 은 404 에 예외를 던지지 않고 `isValid()==false` 와 오류 메시지를 돌려줍니다(이전에는 검증 성공).
+
+포크가 추가한 조회 메서드 중 목록과 자원의 일부를 돌려주는 것도 404 에 빈 값이나 `null` 대신 상태 404 의 `ResponseException` 을 던집니다. 상위 자원이 없거나, 서버에 그 API 가 없을 때입니다.
+
+- Cinder(`blockStorage()`):
+  - `attachments()`·`clusters()`·`groups()`·`groupSnapshots()`·`manageableVolumes()`·`manageableSnapshots()`·`volumeTransfers()` 의 `list`·`listDetail`, `snapshots().listDetail`
+  - `defaultTypes()`·`extensions()`·`groupTypes()`·`hosts()`·`messages()`·`qosSpecs()`·`resourceFilters()`·`volumeTypes()` 의 `list`
+  - `volumes()`: `metadata`·`summary`, `snapshots().metadata`, `volumeTypes()`: `extraSpecs`·`listProjectAccess`, `groupTypes().groupSpecs`, `qosSpecs().associations`, `hosts().get`, `backups().exportRecord`
+- Keystone(`identity()`, v3):
+  - `applicationCredentials()`·`limits()`·`registeredLimits()`·`revocationEvents()`·`trusts()` 의 `list`, `federation()` 의 `projects`·`domains`, `identityProviders()`·`mappings()`·`serviceProviders()` 의 `list`, `identityProviders().protocols`
+  - `domains()`: `config`·`configGroup`·`defaultConfig`·`defaultConfigGroup`, `projects().tags`, `trusts().roles`, `users().accessRules`, `tokens().getSystemScopes`
+  - `roles()`: `listInheritedRolesOfUserOnDomain`·`listInheritedRolesOfGroupOnDomain`·`listImpliedRoles`·`listRoleInferences`, `systemRoles()`: `listUserRoles`·`listGroupRoles`
+  - `endpointFilter()`: `listEndpointGroups`·`endpointGroupEndpoints`·`endpointGroupProjects`·`projectEndpointGroups`·`projectEndpoints`·`endpointProjects`, `endpointPolicies().endpointsForPolicy`
+  - `oauth1()`: `listConsumers`·`listAccessTokens`·`accessTokenRoles`
+- Nova(`compute()`): `servers()`: `listVolumeAttachments`·`topology`·`ips`·`diagnosticsStandard`·`migrations`·`shares`, `hypervisors().listSummary`, `instanceUsageAuditLogs().list`
+- Neutron: `autoAllocatedTopology().validate`
+
+id·key 로 하나를 찾는 조회(`get(id)`, `metadataItem`, `extraSpec`, `getDefault`, `configOption`, `encryption` 등)는 이전처럼 `null` 을 돌려줍니다. CloudKitty `dataframes`·`scope` 조회도 서버가 "결과 없음"을 404 로 답하므로 이전과 같습니다.

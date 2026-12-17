@@ -107,7 +107,7 @@ public class BlockVolumeSnapshotServiceImpl extends BaseBlockStorageServices imp
         Objects.requireNonNull(options);
         if (options.getRequiredMicroVersion() != null)
             requireMicroVersion("Snapshot list filters " + options.toQueryParams().keySet(), MicroVersions.parse(options.getRequiredMicroVersion()));
-        return get(VolumeSnapshots.class, uri("/snapshots/detail")).params(options.toQueryParams()).execute().getList();
+        return get(VolumeSnapshots.class, uri("/snapshots/detail")).params(options.toQueryParams()).execute(ExecutionOptions.propagate404()).getList();
     }
 
     private ActionResponse action(String snapshotId, String action, Map<String, ?> body) {
@@ -117,7 +117,7 @@ public class BlockVolumeSnapshotServiceImpl extends BaseBlockStorageServices imp
     @Override
     public Map<String, String> metadata(String snapshotId) {
         Objects.requireNonNull(snapshotId);
-        CinderMetadata result = get(CinderMetadata.class, uri("/snapshots/%s/metadata", snapshotId)).execute();
+        CinderMetadata result = get(CinderMetadata.class, uri("/snapshots/%s/metadata", snapshotId)).execute(ExecutionOptions.propagate404());
         return result == null || result.getMetadata() == null ? Collections.emptyMap() : result.getMetadata();
     }
 

@@ -25,8 +25,8 @@ public class BlockGroupServiceImpl extends BaseBlockStorageServices implements B
 
     @Override public List<? extends VolumeGroup> list() { return list(GroupListOptions.create()); }
     @Override public List<? extends VolumeGroup> listDetail() { return listDetail(GroupListOptions.create()); }
-    @Override public List<? extends VolumeGroup> list(GroupListOptions o) { requireMicroVersion("Groups", V(13)); return get(Groups.class, uri("/groups")).params(o.toQueryParams()).execute().getList(); }
-    @Override public List<? extends VolumeGroup> listDetail(GroupListOptions o) { requireMicroVersion("Groups", V(13)); return get(Groups.class, uri("/groups/detail")).params(o.toQueryParams()).execute().getList(); }
+    @Override public List<? extends VolumeGroup> list(GroupListOptions o) { requireMicroVersion("Groups", V(13)); return get(Groups.class, uri("/groups")).params(o.toQueryParams()).execute(ExecutionOptions.propagate404()).getList(); }
+    @Override public List<? extends VolumeGroup> listDetail(GroupListOptions o) { requireMicroVersion("Groups", V(13)); return get(Groups.class, uri("/groups/detail")).params(o.toQueryParams()).execute(ExecutionOptions.propagate404()).getList(); }
     @Override public VolumeGroup get(String id) { requireMicroVersion("Groups", V(13)); return get(CinderGroup.class, uri("/groups/%s", Objects.requireNonNull(id))).execute(); }
 
     @Override

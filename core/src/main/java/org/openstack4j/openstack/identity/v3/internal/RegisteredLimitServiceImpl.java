@@ -20,12 +20,12 @@ public class RegisteredLimitServiceImpl extends BaseIdentityServices implements 
 
     @Override
     public List<? extends RegisteredLimit> list() {
-        return get(RegisteredLimits.class, "/registered_limits").execute().getList();
+        return get(RegisteredLimits.class, "/registered_limits").execute(ExecutionOptions.propagate404()).getList();
     }
 
     @Override
     public List<? extends RegisteredLimit> list(RegisteredLimitListOptions options) {
-        return get(RegisteredLimits.class, "/registered_limits").params(Objects.requireNonNull(options).getOptions()).execute().getList();
+        return get(RegisteredLimits.class, "/registered_limits").params(Objects.requireNonNull(options).getOptions()).execute(ExecutionOptions.propagate404()).getList();
     }
 
     @Override
@@ -38,7 +38,7 @@ public class RegisteredLimitServiceImpl extends BaseIdentityServices implements 
         List<Map<String, Object>> entries = limits.stream().map(RegisteredLimitCreate::toMap).collect(Collectors.toList());
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("registered_limits", entries);
-        return post(RegisteredLimits.class, "/registered_limits").entity(JsonBody.of(body)).execute().getList();
+        return post(RegisteredLimits.class, "/registered_limits").entity(JsonBody.of(body)).execute(ExecutionOptions.propagate404()).getList();
     }
 
     @Override
