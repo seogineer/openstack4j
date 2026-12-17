@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Objects;
 
 import org.openstack4j.api.identity.v3.EndpointPolicyService;
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.model.common.ActionResponse;
 import org.openstack4j.model.identity.v3.Endpoint;
 import org.openstack4j.model.identity.v3.Policy;
@@ -37,7 +38,7 @@ public class EndpointPolicyServiceImpl extends BaseIdentityServices implements E
     @Override public ActionResponse associateWithServiceInRegion(String p, String s, String r) { return put(ActionResponse.class, region(p, s, r)).execute(); }
     @Override public ActionResponse checkServiceInRegionAssociation(String p, String s, String r) { return getWithResponse(region(p, s, r)).execute(); }
     @Override public ActionResponse disassociateFromServiceInRegion(String p, String s, String r) { return deleteWithResponse(region(p, s, r)).execute(); }
-    @Override public List<? extends Endpoint> endpointsForPolicy(String p) { return get(Endpoints.class, base(p) + "/endpoints").execute().getList(); }
+    @Override public List<? extends Endpoint> endpointsForPolicy(String p) { return get(Endpoints.class, base(p) + "/endpoints").execute(ExecutionOptions.propagate404()).getList(); }
     @Override public Policy policyForEndpoint(String e) { return get(KeystonePolicy.class, "/endpoints/" + Objects.requireNonNull(e) + "/OS-ENDPOINT-POLICY/policy").execute(); }
     @Override public ActionResponse checkPolicyAssociations(String p) { return head(ActionResponse.class, base(p) + "/policy").execute(); }
 }

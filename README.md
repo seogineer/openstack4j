@@ -55,13 +55,13 @@ See [MIGRATION.md](MIGRATION.md) for moving from 3.x and [CHANGELOG.md](CHANGELO
 
 ### Missing resources (404)
 
-APIs added in this fork follow one rule when the server answers 404, and each method's Javadoc states its own behaviour:
+APIs added in this fork follow one rule when the server answers 404, and Javadoc states any exception to it:
 
-- a single `get` of an entity returns `null`;
-- lists, creates, updates and methods that read a part of an entity (its state, console, indicators, parameters, outputs …) throw `ResponseException` with status 404, so a missing parent is not mistaken for an empty value;
+- looking up one entity or one value by its id or key (`get`, `metadataItem`, `getDefault` …) returns `null`;
+- lists, creates, updates and methods that read a part of an entity (its metadata, tags, state, console, indicators, parameters, outputs …) throw `ResponseException` with status 404, so a missing parent is not mistaken for an empty value;
 - methods that return `ActionResponse` return a failed response with code 404.
 
-APIs inherited from upstream keep their earlier behaviour (a 404 usually gives `null` or an empty list).
+APIs inherited from upstream, and the overloads this fork added to them such as `servers().list(options)`, keep the upstream behaviour (a 404 usually gives `null` or an empty list).
 
 ## Placement
 

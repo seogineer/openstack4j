@@ -24,13 +24,13 @@ public class BlockManageableSnapshotServiceImpl extends BaseBlockStorageServices
     @Override
     public List<? extends ManageableSnapshot> list(ManageableListOptions options) {
         requireOptions(options);
-        return get(ManageableSnapshots.class, uri("/manageable_snapshots")).params(options.toQueryParams()).execute().getList();
+        return get(ManageableSnapshots.class, uri("/manageable_snapshots")).params(options.toQueryParams()).execute(ExecutionOptions.propagate404()).getList();
     }
 
     @Override
     public List<? extends ManageableSnapshot> listDetail(ManageableListOptions options) {
         requireOptions(options);
-        return get(ManageableSnapshots.class, uri("/manageable_snapshots/detail")).params(options.toQueryParams()).execute().getList();
+        return get(ManageableSnapshots.class, uri("/manageable_snapshots/detail")).params(options.toQueryParams()).execute(ExecutionOptions.propagate404()).getList();
     }
 
     private void requireOptions(ManageableListOptions options) {

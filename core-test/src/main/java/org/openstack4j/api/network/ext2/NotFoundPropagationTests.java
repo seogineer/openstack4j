@@ -44,6 +44,8 @@ public class NotFoundPropagationTests extends AbstractNetworkingExtTest {
 
     public void portForwardingUpdateOnMissingIp() throws Exception { assertNotFound(() -> osv3().networking().floatingip().portForwarding().update("missing", "pf1", PortForwardingUpdate.create().internalPort(25))); }
 
+    public void autoAllocatedTopologyValidateWithoutExtension() throws Exception { assertNotFound(() -> osv3().networking().autoAllocatedTopology().validate("p1")); }
+
     public void getOfMissingResourceStaysNull() throws Exception {
         respondWith(404, NOT_FOUND);
         Assert.assertNull(osv3().networking().segments().get("missing"));

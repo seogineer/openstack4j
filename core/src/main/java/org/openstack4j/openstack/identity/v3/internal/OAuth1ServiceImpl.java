@@ -31,7 +31,7 @@ public class OAuth1ServiceImpl extends BaseIdentityServices implements OAuth1Ser
     private static final String CONSUMERS = "/OS-OAUTH1/consumers";
     private static final SecureRandom RANDOM = new SecureRandom();
 
-    @Override public List<? extends OAuth1Consumer> listConsumers() { return get(Consumers.class, CONSUMERS).execute().getList(); }
+    @Override public List<? extends OAuth1Consumer> listConsumers() { return get(Consumers.class, CONSUMERS).execute(ExecutionOptions.propagate404()).getList(); }
     @Override public OAuth1Consumer getConsumer(String id) { return get(KeystoneOAuth1Consumer.class, CONSUMERS, "/", Objects.requireNonNull(id)).execute(); }
 
     @Override
@@ -98,9 +98,9 @@ public class OAuth1ServiceImpl extends BaseIdentityServices implements OAuth1Ser
         return "/users/" + Objects.requireNonNull(userId) + "/OS-OAUTH1/access_tokens";
     }
 
-    @Override public List<? extends OAuth1AccessToken> listAccessTokens(String userId) { return get(AccessTokens.class, tokens(userId)).execute().getList(); }
+    @Override public List<? extends OAuth1AccessToken> listAccessTokens(String userId) { return get(AccessTokens.class, tokens(userId)).execute(ExecutionOptions.propagate404()).getList(); }
     @Override public OAuth1AccessToken getAccessToken(String userId, String tokenId) { return get(KeystoneOAuth1AccessToken.class, tokens(userId), "/", Objects.requireNonNull(tokenId)).execute(); }
     @Override public ActionResponse deleteAccessToken(String userId, String tokenId) { return deleteWithResponse(tokens(userId), "/", Objects.requireNonNull(tokenId)).execute(); }
-    @Override public List<? extends Role> accessTokenRoles(String userId, String tokenId) { return get(Roles.class, tokens(userId), "/", Objects.requireNonNull(tokenId), "/roles").execute().getList(); }
+    @Override public List<? extends Role> accessTokenRoles(String userId, String tokenId) { return get(Roles.class, tokens(userId), "/", Objects.requireNonNull(tokenId), "/roles").execute(ExecutionOptions.propagate404()).getList(); }
     @Override public Role getAccessTokenRole(String userId, String tokenId, String roleId) { return get(KeystoneRole.class, tokens(userId), "/", Objects.requireNonNull(tokenId), "/roles/", Objects.requireNonNull(roleId)).execute(); }
 }

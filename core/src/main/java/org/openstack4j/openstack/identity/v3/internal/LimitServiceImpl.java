@@ -22,12 +22,12 @@ public class LimitServiceImpl extends BaseIdentityServices implements LimitServi
 
     @Override
     public List<? extends Limit> list() {
-        return get(Limits.class, "/limits").execute().getList();
+        return get(Limits.class, "/limits").execute(ExecutionOptions.propagate404()).getList();
     }
 
     @Override
     public List<? extends Limit> list(LimitListOptions options) {
-        return get(Limits.class, "/limits").params(Objects.requireNonNull(options).getOptions()).execute().getList();
+        return get(Limits.class, "/limits").params(Objects.requireNonNull(options).getOptions()).execute(ExecutionOptions.propagate404()).getList();
     }
 
     @Override
@@ -40,7 +40,7 @@ public class LimitServiceImpl extends BaseIdentityServices implements LimitServi
         List<Map<String, Object>> entries = limits.stream().map(LimitCreate::toMap).collect(Collectors.toList());
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("limits", entries);
-        return post(Limits.class, "/limits").entity(JsonBody.of(body)).execute().getList();
+        return post(Limits.class, "/limits").entity(JsonBody.of(body)).execute(ExecutionOptions.propagate404()).getList();
     }
 
     @Override

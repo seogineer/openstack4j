@@ -25,13 +25,13 @@ public class BlockVolumeTransferV3ServiceImpl extends BaseBlockStorageServices i
     @Override
     public List<? extends VolumeTransfer> list(TransferListOptions options) {
         requireOptions(options);
-        return get(VolumeTransferList.class, uri("/volume-transfers")).params(options.toQueryParams()).execute().getList();
+        return get(VolumeTransferList.class, uri("/volume-transfers")).params(options.toQueryParams()).execute(ExecutionOptions.propagate404()).getList();
     }
 
     @Override
     public List<? extends VolumeTransfer> listDetail(TransferListOptions options) {
         requireOptions(options);
-        return get(VolumeTransferList.class, uri("/volume-transfers/detail")).params(options.toQueryParams()).execute().getList();
+        return get(VolumeTransferList.class, uri("/volume-transfers/detail")).params(options.toQueryParams()).execute(ExecutionOptions.propagate404()).getList();
     }
 
     private void requireOptions(TransferListOptions options) {

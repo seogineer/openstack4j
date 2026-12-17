@@ -24,7 +24,7 @@ public class BlockQosSpecServiceImpl extends BaseBlockStorageServices implements
 
     @Override
     public List<? extends QosSpec> list() {
-        return get(QosSpecs.class, uri("/qos-specs")).execute().getList();
+        return get(QosSpecs.class, uri("/qos-specs")).execute(ExecutionOptions.propagate404()).getList();
     }
 
     @Override
@@ -63,7 +63,7 @@ public class BlockQosSpecServiceImpl extends BaseBlockStorageServices implements
 
     @Override
     public List<? extends QosAssociation> associations(String qosSpecId) {
-        return get(QosAssociations.class, uri("/qos-specs/%s/associations", Objects.requireNonNull(qosSpecId))).execute().getList();
+        return get(QosAssociations.class, uri("/qos-specs/%s/associations", Objects.requireNonNull(qosSpecId))).execute(ExecutionOptions.propagate404()).getList();
     }
 
     @Override

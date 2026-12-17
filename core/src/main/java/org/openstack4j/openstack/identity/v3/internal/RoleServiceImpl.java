@@ -223,11 +223,11 @@ public class RoleServiceImpl extends BaseIdentityServices implements RoleService
     @Override public ActionResponse grantInheritedRoleToUserOnDomain(String d, String u, String r) { return put(ActionResponse.class, inherited("domains", d, "users", u, r)).execute(); }
     @Override public ActionResponse revokeInheritedRoleFromUserOnDomain(String d, String u, String r) { return deleteWithResponse(inherited("domains", d, "users", u, r)).execute(); }
     @Override public ActionResponse checkInheritedRoleOfUserOnDomain(String d, String u, String r) { return head(ActionResponse.class, inherited("domains", d, "users", u, r)).execute(); }
-    @Override public List<? extends Role> listInheritedRolesOfUserOnDomain(String d, String u) { return get(Roles.class, uri("/OS-INHERIT/domains/%s/users/%s/roles/inherited_to_projects", Objects.requireNonNull(d), Objects.requireNonNull(u))).execute().getList(); }
+    @Override public List<? extends Role> listInheritedRolesOfUserOnDomain(String d, String u) { return get(Roles.class, uri("/OS-INHERIT/domains/%s/users/%s/roles/inherited_to_projects", Objects.requireNonNull(d), Objects.requireNonNull(u))).execute(ExecutionOptions.propagate404()).getList(); }
     @Override public ActionResponse grantInheritedRoleToGroupOnDomain(String d, String g, String r) { return put(ActionResponse.class, inherited("domains", d, "groups", g, r)).execute(); }
     @Override public ActionResponse revokeInheritedRoleFromGroupOnDomain(String d, String g, String r) { return deleteWithResponse(inherited("domains", d, "groups", g, r)).execute(); }
     @Override public ActionResponse checkInheritedRoleOfGroupOnDomain(String d, String g, String r) { return head(ActionResponse.class, inherited("domains", d, "groups", g, r)).execute(); }
-    @Override public List<? extends Role> listInheritedRolesOfGroupOnDomain(String d, String g) { return get(Roles.class, uri("/OS-INHERIT/domains/%s/groups/%s/roles/inherited_to_projects", Objects.requireNonNull(d), Objects.requireNonNull(g))).execute().getList(); }
+    @Override public List<? extends Role> listInheritedRolesOfGroupOnDomain(String d, String g) { return get(Roles.class, uri("/OS-INHERIT/domains/%s/groups/%s/roles/inherited_to_projects", Objects.requireNonNull(d), Objects.requireNonNull(g))).execute(ExecutionOptions.propagate404()).getList(); }
     @Override public ActionResponse grantInheritedRoleToUserOnProject(String p, String u, String r) { return put(ActionResponse.class, inherited("projects", p, "users", u, r)).execute(); }
     @Override public ActionResponse revokeInheritedRoleFromUserOnProject(String p, String u, String r) { return deleteWithResponse(inherited("projects", p, "users", u, r)).execute(); }
     @Override public ActionResponse checkInheritedRoleOfUserOnProject(String p, String u, String r) { return head(ActionResponse.class, inherited("projects", p, "users", u, r)).execute(); }
@@ -241,7 +241,7 @@ public class RoleServiceImpl extends BaseIdentityServices implements RoleService
 
     @Override
     public List<? extends RoleInference> listImpliedRoles(String priorRoleId) {
-        KeystoneRoleInference one = inference(get(RoleInferenceResponse.class, uri("/roles/%s/implies", Objects.requireNonNull(priorRoleId))).execute());
+        KeystoneRoleInference one = inference(get(RoleInferenceResponse.class, uri("/roles/%s/implies", Objects.requireNonNull(priorRoleId))).execute(ExecutionOptions.propagate404()));
         return one == null ? Collections.emptyList() : Collections.singletonList(one);
     }
 
@@ -253,5 +253,5 @@ public class RoleServiceImpl extends BaseIdentityServices implements RoleService
     @Override public ActionResponse checkImpliedRole(String prior, String implied) { return head(ActionResponse.class, implies(prior, implied)).execute(); }
     @Override public RoleInference createImpliedRole(String prior, String implied) { return inference(put(RoleInferenceResponse.class, implies(prior, implied)).execute(ExecutionOptions.propagate404())); }
     @Override public ActionResponse deleteImpliedRole(String prior, String implied) { return deleteWithResponse(implies(prior, implied)).execute(); }
-    @Override public List<? extends RoleInference> listRoleInferences() { return get(RoleInferences.class, uri("/role_inferences")).execute().getList(); }
+    @Override public List<? extends RoleInference> listRoleInferences() { return get(RoleInferences.class, uri("/role_inferences")).execute(ExecutionOptions.propagate404()).getList(); }
 }

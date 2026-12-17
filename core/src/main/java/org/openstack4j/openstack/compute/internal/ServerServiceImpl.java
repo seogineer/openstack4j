@@ -400,7 +400,7 @@ public class ServerServiceImpl extends BaseComputeServices implements ServerServ
     @Override
     public List<? extends VolumeAttachment> listVolumeAttachments(String serverId) {
         Objects.requireNonNull(serverId);
-        return get(NovaVolumeAttachment.NovaVolumeAttachments.class, uri("/servers/%s/os-volume_attachments", serverId)).execute().getList();
+        return get(NovaVolumeAttachment.NovaVolumeAttachments.class, uri("/servers/%s/os-volume_attachments", serverId)).execute(ExecutionOptions.propagate404()).getList();
     }
 
     /**
@@ -746,20 +746,20 @@ public class ServerServiceImpl extends BaseComputeServices implements ServerServ
     public ServerTopology topology(String serverId) {
         Objects.requireNonNull(serverId);
         requireMicroVersion("Server topology", V(78));
-        return get(NovaServerTopology.class, uri("/servers/%s/topology", serverId)).execute();
+        return get(NovaServerTopology.class, uri("/servers/%s/topology", serverId)).execute(ExecutionOptions.propagate404());
     }
 
     @Override
     public Addresses ips(String serverId) {
         Objects.requireNonNull(serverId);
-        return get(NovaAddresses.class, uri("/servers/%s/ips", serverId)).execute();
+        return get(NovaAddresses.class, uri("/servers/%s/ips", serverId)).execute(ExecutionOptions.propagate404());
     }
 
     @Override
     public List<? extends Address> ips(String serverId, String networkLabel) {
         Objects.requireNonNull(serverId);
         Objects.requireNonNull(networkLabel);
-        NovaNetworkIps ips = get(NovaNetworkIps.class, uri("/servers/%s/ips/%s", serverId, networkLabel)).execute();
+        NovaNetworkIps ips = get(NovaNetworkIps.class, uri("/servers/%s/ips/%s", serverId, networkLabel)).execute(ExecutionOptions.propagate404());
         return ips == null ? Collections.emptyList() : ips.get(networkLabel);
     }
 
@@ -782,7 +782,7 @@ public class ServerServiceImpl extends BaseComputeServices implements ServerServ
     public ServerDiagnosticsStandard diagnosticsStandard(String serverId) {
         Objects.requireNonNull(serverId);
         requireMicroVersion("Standard server diagnostics", V(48));
-        return get(NovaServerDiagnosticsStandard.class, uri("/servers/%s/diagnostics", serverId)).execute();
+        return get(NovaServerDiagnosticsStandard.class, uri("/servers/%s/diagnostics", serverId)).execute(ExecutionOptions.propagate404());
     }
 
     @Override
@@ -815,7 +815,7 @@ public class ServerServiceImpl extends BaseComputeServices implements ServerServ
     public List<? extends ServerMigration> migrations(String serverId) {
         Objects.requireNonNull(serverId);
         requireMicroVersion("Listing server migrations", V(23));
-        return get(NovaServerMigration.NovaServerMigrations.class, uri("/servers/%s/migrations", serverId)).execute().getList();
+        return get(NovaServerMigration.NovaServerMigrations.class, uri("/servers/%s/migrations", serverId)).execute(ExecutionOptions.propagate404()).getList();
     }
 
     @Override
@@ -849,7 +849,7 @@ public class ServerServiceImpl extends BaseComputeServices implements ServerServ
     public List<? extends ServerShare> shares(String serverId) {
         Objects.requireNonNull(serverId);
         requireMicroVersion("Server shares", V(97));
-        return get(NovaServerShare.NovaServerShares.class, uri("/servers/%s/shares", serverId)).execute().getList();
+        return get(NovaServerShare.NovaServerShares.class, uri("/servers/%s/shares", serverId)).execute(ExecutionOptions.propagate404()).getList();
     }
 
     @Override

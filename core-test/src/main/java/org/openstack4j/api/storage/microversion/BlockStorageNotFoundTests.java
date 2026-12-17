@@ -6,9 +6,19 @@ import java.util.Map;
 import org.openstack4j.api.Builders;
 import org.openstack4j.api.NotFoundCalls;
 import org.openstack4j.api.storage.BlockStorageService;
+import org.openstack4j.model.storage.block.options.AttachmentListOptions;
+import org.openstack4j.model.storage.block.options.ClusterListOptions;
 import org.openstack4j.model.storage.block.options.GroupCreate;
+import org.openstack4j.model.storage.block.options.GroupListOptions;
+import org.openstack4j.model.storage.block.options.GroupSnapshotListOptions;
+import org.openstack4j.model.storage.block.options.ManageableListOptions;
+import org.openstack4j.model.storage.block.options.MessageListOptions;
+import org.openstack4j.model.storage.block.options.SnapshotListOptions;
 import org.openstack4j.model.storage.block.options.SnapshotManageRequest;
+import org.openstack4j.model.storage.block.options.TransferListOptions;
+import org.openstack4j.model.storage.block.options.VolumeListOptions;
 import org.openstack4j.model.storage.block.options.VolumeManageRequest;
+import org.openstack4j.model.storage.block.options.VolumeTypeListOptions;
 import org.openstack4j.model.storage.block.options.WorkerCleanupRequest;
 import org.testng.annotations.Test;
 
@@ -64,5 +74,66 @@ public class BlockStorageNotFoundTests extends AbstractBlockStorageMicroVersionT
                 .add("volumeTypes.updateEncryption", () -> cinder.volumeTypes().updateEncryption("t1", "e1", Builders.volumeTypeEncryption().provider("luks").build()))
                 .add("workers.cleanup", () -> cinder.workers().cleanup(WorkerCleanupRequest.create()))
                 .assertAllRaise(server);
+    }
+
+    /** Lists and reads of a part of an entity raise a 404, so a missing parent is not mistaken for an empty value. */
+    public void listsAndPartReadsRaise404() throws Exception {
+        negotiate("3.71");
+        BlockStorageService cinder = osv3().blockStorage();
+
+        new NotFoundCalls()
+                .add("attachments().list(AttachmentListOptions.create())", () -> cinder.attachments().list(AttachmentListOptions.create()))
+                .add("attachments().listDetail(AttachmentListOptions.create())", () -> cinder.attachments().listDetail(AttachmentListOptions.create()))
+                .add("clusters().list(ClusterListOptions.create())", () -> cinder.clusters().list(ClusterListOptions.create()))
+                .add("clusters().listDetail(ClusterListOptions.create())", () -> cinder.clusters().listDetail(ClusterListOptions.create()))
+                .add("defaultTypes().list()", () -> cinder.defaultTypes().list())
+                .add("extensions().list()", () -> cinder.extensions().list())
+                .add("groups().list(GroupListOptions.create())", () -> cinder.groups().list(GroupListOptions.create()))
+                .add("groups().listDetail(GroupListOptions.create())", () -> cinder.groups().listDetail(GroupListOptions.create()))
+                .add("groupSnapshots().list(GroupSnapshotListOptions.create())", () -> cinder.groupSnapshots().list(GroupSnapshotListOptions.create()))
+                .add("groupSnapshots().listDetail(GroupSnapshotListOptions.create())", () -> cinder.groupSnapshots().listDetail(GroupSnapshotListOptions.create()))
+                .add("groupTypes().list()", () -> cinder.groupTypes().list())
+                .add("groupTypes().groupSpecs('gt1')", () -> cinder.groupTypes().groupSpecs("gt1"))
+                .add("hosts().list()", () -> cinder.hosts().list())
+                .add("hosts().get('h1')", () -> cinder.hosts().get("h1"))
+                .add("manageableSnapshots().list(ManageableListOptions.create().host('h'))", () -> cinder.manageableSnapshots().list(ManageableListOptions.create().host("h")))
+                .add("manageableSnapshots().listDetail(ManageableListOptions.create().host('h'))", () -> cinder.manageableSnapshots().listDetail(ManageableListOptions.create().host("h")))
+                .add("manageableVolumes().list(ManageableListOptions.create().host('h'))", () -> cinder.manageableVolumes().list(ManageableListOptions.create().host("h")))
+                .add("manageableVolumes().listDetail(ManageableListOptions.create().host('h'))", () -> cinder.manageableVolumes().listDetail(ManageableListOptions.create().host("h")))
+                .add("messages().list(MessageListOptions.create())", () -> cinder.messages().list(MessageListOptions.create()))
+                .add("qosSpecs().list()", () -> cinder.qosSpecs().list())
+                .add("qosSpecs().associations('q1')", () -> cinder.qosSpecs().associations("q1"))
+                .add("resourceFilters().list()", () -> cinder.resourceFilters().list())
+                .add("resourceFilters().list('volume')", () -> cinder.resourceFilters().list("volume"))
+                .add("backups().exportRecord('b1')", () -> cinder.backups().exportRecord("b1"))
+                .add("volumes().summary()", () -> cinder.volumes().summary())
+                .add("volumes().summary(VolumeListOptions.create())", () -> cinder.volumes().summary(VolumeListOptions.create()))
+                .add("volumes().metadata(VOLUME)", () -> cinder.volumes().metadata(VOLUME))
+                .add("snapshots().listDetail(SnapshotListOptions.create())", () -> cinder.snapshots().listDetail(SnapshotListOptions.create()))
+                .add("snapshots().metadata(SNAPSHOT)", () -> cinder.snapshots().metadata(SNAPSHOT))
+                .add("volumeTransfers().list(TransferListOptions.create())", () -> cinder.volumeTransfers().list(TransferListOptions.create()))
+                .add("volumeTransfers().listDetail(TransferListOptions.create())", () -> cinder.volumeTransfers().listDetail(TransferListOptions.create()))
+                .add("volumeTypes().list()", () -> cinder.volumeTypes().list())
+                .add("volumeTypes().list(VolumeTypeListOptions.create())", () -> cinder.volumeTypes().list(VolumeTypeListOptions.create()))
+                .add("volumeTypes().extraSpecs('t1')", () -> cinder.volumeTypes().extraSpecs("t1"))
+                .add("volumeTypes().listProjectAccess('t1')", () -> cinder.volumeTypes().listProjectAccess("t1"))
+                .assertAllRaise(server);
+    }
+
+    public void singleLookupsStayNull() throws Exception {
+        negotiate("3.71");
+        BlockStorageService cinder = osv3().blockStorage();
+
+        new NotFoundCalls()
+                .add("groups().get('g1')", () -> cinder.groups().get("g1"))
+                .add("volumes().metadataItem(VOLUME, 'k')", () -> cinder.volumes().metadataItem(VOLUME, "k"))
+                .add("snapshots().metadataItem(SNAPSHOT, 'k')", () -> cinder.snapshots().metadataItem(SNAPSHOT, "k"))
+                .add("groupTypes().getDefault()", () -> cinder.groupTypes().getDefault())
+                .add("groupTypes().groupSpec('gt1', 'k')", () -> cinder.groupTypes().groupSpec("gt1", "k"))
+                .add("volumeTypes().get('t1')", () -> cinder.volumeTypes().get("t1"))
+                .add("volumeTypes().getDefault()", () -> cinder.volumeTypes().getDefault())
+                .add("volumeTypes().extraSpec('t1', 'k')", () -> cinder.volumeTypes().extraSpec("t1", "k"))
+                .add("volumeTypes().encryption('t1')", () -> cinder.volumeTypes().encryption("t1"))
+                .assertAllNull(server);
     }
 }

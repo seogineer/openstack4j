@@ -84,7 +84,7 @@ public class ProjectServiceImpl extends BaseIdentityServices implements ProjectS
 
     @Override
     public List<String> tags(String projectId) {
-        KeystoneProjectTags tags = get(KeystoneProjectTags.class, uri("/projects/%s/tags", Objects.requireNonNull(projectId))).execute();
+        KeystoneProjectTags tags = get(KeystoneProjectTags.class, uri("/projects/%s/tags", Objects.requireNonNull(projectId))).execute(ExecutionOptions.propagate404());
         return tags == null || tags.getTags() == null ? Collections.emptyList() : tags.getTags();
     }
 

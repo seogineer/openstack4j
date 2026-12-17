@@ -26,13 +26,13 @@ public class BlockClusterServiceImpl extends BaseBlockStorageServices implements
     @Override
     public List<? extends StorageCluster> list(ClusterListOptions options) {
         requireOptions(options);
-        return get(Clusters.class, uri("/clusters")).params(options.toQueryParams()).execute().getList();
+        return get(Clusters.class, uri("/clusters")).params(options.toQueryParams()).execute(ExecutionOptions.propagate404()).getList();
     }
 
     @Override
     public List<? extends StorageCluster> listDetail(ClusterListOptions options) {
         requireOptions(options);
-        return get(Clusters.class, uri("/clusters/detail")).params(options.toQueryParams()).execute().getList();
+        return get(Clusters.class, uri("/clusters/detail")).params(options.toQueryParams()).execute(ExecutionOptions.propagate404()).getList();
     }
 
     private void requireOptions(ClusterListOptions options) {

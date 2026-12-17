@@ -92,8 +92,8 @@ public class DomainServiceImpl extends BaseIdentityServices implements DomainSer
         return config instanceof Map && !option.equals("config") ? ((Map<String, Object>) config).get(option) : response.get(option);
     }
 
-    @Override public Map<String, Map<String, Object>> config(String domainId) { return groups(get(KeystoneDomainConfig.class, uri("/domains/%s/config", domainId)).execute()); }
-    @Override public Map<String, Object> configGroup(String domainId, String group) { return options(get(KeystoneDomainConfig.class, uri("/domains/%s/config/%s", domainId, group)).execute(), group); }
+    @Override public Map<String, Map<String, Object>> config(String domainId) { return groups(get(KeystoneDomainConfig.class, uri("/domains/%s/config", domainId)).execute(ExecutionOptions.propagate404())); }
+    @Override public Map<String, Object> configGroup(String domainId, String group) { return options(get(KeystoneDomainConfig.class, uri("/domains/%s/config/%s", domainId, group)).execute(ExecutionOptions.propagate404()), group); }
 
     @Override
     @SuppressWarnings("unchecked")
@@ -113,21 +113,21 @@ public class DomainServiceImpl extends BaseIdentityServices implements DomainSer
 
     @Override
     public Map<String, Object> updateConfigGroup(String domainId, String group, Map<String, Object> options) {
-        return options(patch(KeystoneDomainConfig.class, uri("/domains/%s/config/%s", domainId, group)).entity(JsonBody.of("config", options)).execute(), group);
+        return options(patch(KeystoneDomainConfig.class, uri("/domains/%s/config/%s", domainId, group)).entity(JsonBody.of("config", options)).execute(ExecutionOptions.propagate404()), group);
     }
 
     @Override
     public Object updateConfigOption(String domainId, String group, String option, Object value) {
         Map<String, Object> body = new HashMap<>();
         body.put(option, value);
-        return options(patch(KeystoneDomainConfig.class, uri("/domains/%s/config/%s/%s", domainId, group, option)).entity(JsonBody.of("config", body)).execute(), group).get(option);
+        return options(patch(KeystoneDomainConfig.class, uri("/domains/%s/config/%s/%s", domainId, group, option)).entity(JsonBody.of("config", body)).execute(ExecutionOptions.propagate404()), group).get(option);
     }
 
     @Override public ActionResponse deleteConfig(String domainId) { return deleteWithResponse(uri("/domains/%s/config", domainId)).execute(); }
     @Override public ActionResponse deleteConfigGroup(String domainId, String group) { return deleteWithResponse(uri("/domains/%s/config/%s", domainId, group)).execute(); }
     @Override public ActionResponse deleteConfigOption(String domainId, String group, String option) { return deleteWithResponse(uri("/domains/%s/config/%s/%s", domainId, group, option)).execute(); }
-    @Override public Map<String, Map<String, Object>> defaultConfig() { return groups(get(KeystoneDomainConfig.class, uri("/domains/config/default")).execute()); }
-    @Override public Map<String, Object> defaultConfigGroup(String group) { return options(get(KeystoneDomainConfig.class, uri("/domains/config/%s/default", group)).execute(), group); }
+    @Override public Map<String, Map<String, Object>> defaultConfig() { return groups(get(KeystoneDomainConfig.class, uri("/domains/config/default")).execute(ExecutionOptions.propagate404())); }
+    @Override public Map<String, Object> defaultConfigGroup(String group) { return options(get(KeystoneDomainConfig.class, uri("/domains/config/%s/default", group)).execute(ExecutionOptions.propagate404()), group); }
 
     @Override
     @SuppressWarnings("unchecked")

@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.model.common.ActionResponse;
 import org.openstack4j.openstack.internal.microversion.JsonBody;
 import org.openstack4j.openstack.internal.microversion.MicroVersions;
@@ -21,12 +22,12 @@ public class BlockHostServiceImpl extends BaseBlockStorageServices implements Bl
 
     @Override
     public List<? extends StorageHost> list() {
-        return get(Hosts.class, uri("/os-hosts")).execute().getList();
+        return get(Hosts.class, uri("/os-hosts")).execute(ExecutionOptions.propagate404()).getList();
     }
 
     @Override
     public List<? extends StorageHostResource> get(String hostName) {
-        CinderHostDetail detail = get(CinderHostDetail.class, uri("/os-hosts/%s", Objects.requireNonNull(hostName))).execute();
+        CinderHostDetail detail = get(CinderHostDetail.class, uri("/os-hosts/%s", Objects.requireNonNull(hostName))).execute(ExecutionOptions.propagate404());
         return detail == null ? Collections.emptyList() : detail.resources();
     }
 }

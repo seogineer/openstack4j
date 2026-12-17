@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.model.common.ActionResponse;
 import org.openstack4j.openstack.internal.microversion.JsonBody;
 import org.openstack4j.openstack.internal.microversion.MicroVersions;
@@ -21,12 +22,12 @@ public class BlockResourceFilterServiceImpl extends BaseBlockStorageServices imp
     @Override
     public List<? extends ResourceFilter> list() {
         requireMicroVersion("Resource filters", V(33));
-        return get(ResourceFilters.class, uri("/resource_filters")).execute().getList();
+        return get(ResourceFilters.class, uri("/resource_filters")).execute(ExecutionOptions.propagate404()).getList();
     }
 
     @Override
     public List<? extends ResourceFilter> list(String resource) {
         requireMicroVersion("Resource filters", V(33));
-        return get(ResourceFilters.class, uri("/resource_filters")).param("resource", Objects.requireNonNull(resource)).execute().getList();
+        return get(ResourceFilters.class, uri("/resource_filters")).param("resource", Objects.requireNonNull(resource)).execute(ExecutionOptions.propagate404()).getList();
     }
 }

@@ -23,7 +23,7 @@ public class BlockGroupTypeServiceImpl extends BaseBlockStorageServices implemen
     @Override
     public List<? extends VolumeGroupType> list() {
         requireMicroVersion("Group types", V(11));
-        return get(GroupTypes.class, uri("/group_types")).execute().getList();
+        return get(GroupTypes.class, uri("/group_types")).execute(ExecutionOptions.propagate404()).getList();
     }
 
     @Override
@@ -70,7 +70,7 @@ public class BlockGroupTypeServiceImpl extends BaseBlockStorageServices implemen
     @Override
     public Map<String, String> groupSpecs(String groupTypeId) {
         requireMicroVersion("Group types", V(11));
-        CinderGroupSpecs specs = get(CinderGroupSpecs.class, uri("/group_types/%s/group_specs", Objects.requireNonNull(groupTypeId))).execute();
+        CinderGroupSpecs specs = get(CinderGroupSpecs.class, uri("/group_types/%s/group_specs", Objects.requireNonNull(groupTypeId))).execute(ExecutionOptions.propagate404());
         return specs == null || specs.getGroupSpecs() == null ? Collections.emptyMap() : specs.getGroupSpecs();
     }
 
