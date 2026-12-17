@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.Objects;
 
 import org.openstack4j.api.compute.ext.InterfaceService;
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.model.common.ActionResponse;
 import org.openstack4j.model.compute.InterfaceAttachment;
 import org.openstack4j.openstack.compute.domain.JsonBody;
@@ -40,7 +41,7 @@ public class InterfaceServiceImpl extends BaseComputeServices implements Interfa
         }
         return post(NovaInterfaceAttachment.class, uri("/servers/%s/os-interface", serverId))
                 .entity(JsonBody.of("interfaceAttachment", attachment))
-                .execute();
+                .execute(ExecutionOptions.propagate404());
     }
 
     @Override

@@ -1,5 +1,6 @@
 package org.openstack4j.openstack.identity.v3.internal;
 
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.openstack.internal.microversion.JsonBody;
 import org.openstack4j.openstack.identity.v3.domain.KeystoneProjectTags;
 import java.util.Collections;
@@ -100,7 +101,7 @@ public class ProjectServiceImpl extends BaseIdentityServices implements ProjectS
     @Override
     public List<String> replaceTags(String projectId, List<String> tags) {
         KeystoneProjectTags result = put(KeystoneProjectTags.class, uri("/projects/%s/tags", Objects.requireNonNull(projectId)))
-                .entity(JsonBody.of(Collections.singletonMap("tags", Objects.requireNonNull(tags)))).execute();
+                .entity(JsonBody.of(Collections.singletonMap("tags", Objects.requireNonNull(tags)))).execute(ExecutionOptions.propagate404());
         return result == null || result.getTags() == null ? Collections.emptyList() : result.getTags();
     }
 

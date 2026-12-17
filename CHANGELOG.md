@@ -1,3 +1,9 @@
+## 4.18.0
+
+- 포크가 추가한 Cinder·Keystone·Nova·Neutron port forwarding API 의 생성·수정·동작 호출 71개가 404 에 `null` 이나 빈 값을 돌려주던 문제를 고침 — 이제 README 의 404 규칙대로 상태 404 의 `ResponseException` 을 던짐. 대상 메서드는 MIGRATION 참고. 원본에서 이어받은 생성·수정 API 는 아래 네 종류를 빼고 이전과 같음
+- 원본 API 중 404 를 알 수 없던 호출을 고침: Heat `templates().validateTemplate(...)`·`validateTemplateByURL(...)` 은 404 를 검증 성공으로 돌려줬으나 이제 `isValid()==false`. 알람 `update(...)`(Ceilometer·Aodh)와 `meters().putSamples(...)` 는 404 를 무시했으나 이제 예외를 던짐. Murano `actions().cast(...)` 는 `NullPointerException` 대신 상태 404 의 예외를 던짐
+- CI: Maven 배포본 다운로드 재시도, `actions/checkout`·`actions/setup-java` v5
+
 ## 4.17.0
 
 - Neutron `netQosPolicy()` 와 `netQosPolicyBandwidthLimitRule()` 의 `create`·`update` 가 404(qos extension 꺼짐, 없는 policy·rule)에 `null` 을 돌려주던 문제를 고침 — 이제 상태 404 의 `ResponseException` 을 던짐. `get`·`list`·`delete` 의 404 동작은 이전과 같음

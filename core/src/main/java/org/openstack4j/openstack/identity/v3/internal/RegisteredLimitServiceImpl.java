@@ -7,6 +7,7 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 import org.openstack4j.api.identity.v3.RegisteredLimitService;
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.model.common.ActionResponse;
 import org.openstack4j.model.identity.v3.RegisteredLimit;
 import org.openstack4j.model.identity.v3.options.RegisteredLimitCreate;
@@ -46,7 +47,7 @@ public class RegisteredLimitServiceImpl extends BaseIdentityServices implements 
         if (defaultLimit != null) fields.put("default_limit", defaultLimit);
         if (description != null) fields.put("description", description);
         return patch(KeystoneRegisteredLimit.class, "/registered_limits/", Objects.requireNonNull(id))
-                .entity(JsonBody.of("registered_limit", fields)).execute();
+                .entity(JsonBody.of("registered_limit", fields)).execute(ExecutionOptions.propagate404());
     }
 
     @Override

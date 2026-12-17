@@ -1,5 +1,6 @@
 package org.openstack4j.openstack.storage.block.internal;
 
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.openstack.internal.MicroVersion;
 
 import static org.openstack4j.openstack.storage.block.internal.BlockStorageMicroVersions.V;
@@ -372,14 +373,14 @@ public class BlockVolumeServiceImpl extends BaseBlockStorageServices implements 
     public Map<String, String> setMetadata(String volumeId, Map<String, String> metadata) {
         Objects.requireNonNull(volumeId);
         Objects.requireNonNull(metadata);
-        return metadataOf(post(CinderMetadata.class, uri("/volumes/%s/metadata", volumeId)).entity(JsonBody.of("metadata", metadata)).execute());
+        return metadataOf(post(CinderMetadata.class, uri("/volumes/%s/metadata", volumeId)).entity(JsonBody.of("metadata", metadata)).execute(ExecutionOptions.propagate404()));
     }
 
     @Override
     public Map<String, String> replaceMetadata(String volumeId, Map<String, String> metadata) {
         Objects.requireNonNull(volumeId);
         Objects.requireNonNull(metadata);
-        return metadataOf(put(CinderMetadata.class, uri("/volumes/%s/metadata", volumeId)).entity(JsonBody.of("metadata", metadata)).execute());
+        return metadataOf(put(CinderMetadata.class, uri("/volumes/%s/metadata", volumeId)).entity(JsonBody.of("metadata", metadata)).execute(ExecutionOptions.propagate404()));
     }
 
     /** @return the metadata of a response, or an empty map when the resource was not found (404 reads as null) */
@@ -400,7 +401,7 @@ public class BlockVolumeServiceImpl extends BaseBlockStorageServices implements 
         Objects.requireNonNull(volumeId);
         Objects.requireNonNull(key);
         CinderMetadataItem item = put(CinderMetadataItem.class, uri("/volumes/%s/metadata/%s", volumeId, key))
-                .entity(JsonBody.of("meta", Collections.singletonMap(key, value))).execute();
+                .entity(JsonBody.of("meta", Collections.singletonMap(key, value))).execute(ExecutionOptions.propagate404());
         return item == null ? null : item.value();
     }
 
@@ -415,7 +416,7 @@ public class BlockVolumeServiceImpl extends BaseBlockStorageServices implements 
     public Map<String, String> imageMetadata(String volumeId) {
         Objects.requireNonNull(volumeId);
         CinderMetadata result = post(CinderMetadata.class, uri("/volumes/%s/action", volumeId))
-                .entity(JsonBody.of("os-show_image_metadata", Collections.emptyMap())).execute();
+                .entity(JsonBody.of("os-show_image_metadata", Collections.emptyMap())).execute(ExecutionOptions.propagate404());
         return result == null ? Collections.emptyMap() : result.getMetadata();
     }
 
@@ -424,7 +425,7 @@ public class BlockVolumeServiceImpl extends BaseBlockStorageServices implements 
         Objects.requireNonNull(volumeId);
         Objects.requireNonNull(metadata);
         return metadataOf(post(CinderMetadata.class, uri("/volumes/%s/action", volumeId))
-                .entity(JsonBody.of("os-set_image_metadata", Collections.singletonMap("metadata", metadata))).execute());
+                .entity(JsonBody.of("os-set_image_metadata", Collections.singletonMap("metadata", metadata))).execute(ExecutionOptions.propagate404()));
     }
 
     @Override
@@ -506,7 +507,7 @@ public class BlockVolumeServiceImpl extends BaseBlockStorageServices implements 
         Objects.requireNonNull(volumeId);
         Objects.requireNonNull(connector);
         CinderConnectionInfo info = post(CinderConnectionInfo.class, uri("/volumes/%s/action", volumeId))
-                .entity(JsonBody.of("os-initialize_connection", Collections.singletonMap("connector", connector))).execute();
+                .entity(JsonBody.of("os-initialize_connection", Collections.singletonMap("connector", connector))).execute(ExecutionOptions.propagate404());
         return info == null ? Collections.emptyMap() : info.getConnectionInfo();
     }
 

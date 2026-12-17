@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.model.common.ActionResponse;
 import org.openstack4j.openstack.internal.microversion.JsonBody;
 import org.openstack4j.openstack.internal.microversion.MicroVersions;
@@ -56,7 +57,7 @@ public class BlockGroupSnapshotServiceImpl extends BaseBlockStorageServices impl
         body.put("group_id", groupId);
         if (name != null) body.put("name", name);
         if (description != null) body.put("description", description);
-        return post(CinderGroupSnapshot.class, uri("/group_snapshots")).entity(JsonBody.of("group_snapshot", body)).execute();
+        return post(CinderGroupSnapshot.class, uri("/group_snapshots")).entity(JsonBody.of("group_snapshot", body)).execute(ExecutionOptions.propagate404());
     }
 
     @Override

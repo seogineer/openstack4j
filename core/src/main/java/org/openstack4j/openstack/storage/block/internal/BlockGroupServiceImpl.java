@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.model.common.ActionResponse;
 import org.openstack4j.openstack.internal.microversion.JsonBody;
 import org.openstack4j.openstack.internal.microversion.MicroVersions;
@@ -38,7 +39,7 @@ public class BlockGroupServiceImpl extends BaseBlockStorageServices implements B
         body.put("volume_types", request.getVolumeTypes());
         if (request.getDescription() != null) body.put("description", request.getDescription());
         if (request.getAvailabilityZone() != null) body.put("availability_zone", request.getAvailabilityZone());
-        return post(CinderGroup.class, uri("/groups")).entity(JsonBody.of("group", body)).execute();
+        return post(CinderGroup.class, uri("/groups")).entity(JsonBody.of("group", body)).execute(ExecutionOptions.propagate404());
     }
 
     @Override
@@ -49,7 +50,7 @@ public class BlockGroupServiceImpl extends BaseBlockStorageServices implements B
         if (description != null) body.put("description", description);
         if (groupSnapshotId != null) body.put("group_snapshot_id", groupSnapshotId);
         if (sourceGroupId != null) body.put("source_group_id", sourceGroupId);
-        return post(CinderGroup.class, uri("/groups/action")).entity(JsonBody.of("create-from-src", body)).execute();
+        return post(CinderGroup.class, uri("/groups/action")).entity(JsonBody.of("create-from-src", body)).execute(ExecutionOptions.propagate404());
     }
 
     @Override
@@ -61,7 +62,7 @@ public class BlockGroupServiceImpl extends BaseBlockStorageServices implements B
         if (description != null) body.put("description", description);
         if (addVolumes != null) body.put("add_volumes", String.join(",", addVolumes));
         if (removeVolumes != null) body.put("remove_volumes", String.join(",", removeVolumes));
-        return put(CinderGroup.class, uri("/groups/%s", id)).entity(JsonBody.of("group", body)).execute();
+        return put(CinderGroup.class, uri("/groups/%s", id)).entity(JsonBody.of("group", body)).execute(ExecutionOptions.propagate404());
     }
 
     @Override public ActionResponse delete(String id, boolean deleteVolumes) { requireMicroVersion("Groups", V(13)); return action(id, "delete", Collections.singletonMap("delete-volumes", deleteVolumes)); }
@@ -82,7 +83,7 @@ public class BlockGroupServiceImpl extends BaseBlockStorageServices implements B
     public List<? extends ReplicationTarget> listReplicationTargets(String id) {
         requireMicroVersion("Group replication", V(38));
         CinderReplicationTargets targets = post(CinderReplicationTargets.class, uri("/groups/%s/action", Objects.requireNonNull(id)))
-                .entity(JsonBody.of("list_replication_targets", Collections.emptyMap())).execute();
+                .entity(JsonBody.of("list_replication_targets", Collections.emptyMap())).execute(ExecutionOptions.propagate404());
         return targets == null ? Collections.emptyList() : targets.getTargets();
     }
 

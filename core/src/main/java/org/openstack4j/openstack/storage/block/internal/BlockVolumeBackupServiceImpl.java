@@ -9,6 +9,7 @@ import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonRootName;
 import org.openstack4j.api.storage.BlockVolumeBackupService;
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.model.ModelEntity;
 import org.openstack4j.model.common.ActionResponse;
 import org.openstack4j.model.storage.block.VolumeBackup;
@@ -141,7 +142,7 @@ public class BlockVolumeBackupServiceImpl extends BaseBlockStorageServices imple
         if (name != null) body.put("name", name);
         if (description != null) body.put("description", description);
         if (metadata != null) body.put("metadata", metadata);
-        return put(CinderVolumeBackup.class, uri("/backups/%s", backupId)).entity(JsonBody.of("backup", body)).execute();
+        return put(CinderVolumeBackup.class, uri("/backups/%s", backupId)).entity(JsonBody.of("backup", body)).execute(ExecutionOptions.propagate404());
     }
 
     @Override
@@ -154,7 +155,7 @@ public class BlockVolumeBackupServiceImpl extends BaseBlockStorageServices imple
     public VolumeBackup importRecord(String backupService, String backupUrl) {
         Objects.requireNonNull(backupService);
         Objects.requireNonNull(backupUrl);
-        return post(CinderVolumeBackup.class, uri("/backups/import_record")).entity(new CinderBackupRecord(backupService, backupUrl)).execute();
+        return post(CinderVolumeBackup.class, uri("/backups/import_record")).entity(new CinderBackupRecord(backupService, backupUrl)).execute(ExecutionOptions.propagate404());
     }
 
     @Override public ActionResponse forceDelete(String backupId) { return action(Objects.requireNonNull(backupId), "os-force_delete", Collections.emptyMap()); }

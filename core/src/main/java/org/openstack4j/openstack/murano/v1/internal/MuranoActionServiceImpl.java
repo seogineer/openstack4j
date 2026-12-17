@@ -8,6 +8,7 @@ import java.util.Objects;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.openstack4j.api.murano.v1.MuranoActionService;
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.model.murano.v1.domain.ActionInfo;
 import org.openstack4j.model.murano.v1.domain.ActionResult;
 import org.openstack4j.model.murano.v1.domain.Application;
@@ -134,7 +135,7 @@ public class MuranoActionServiceImpl extends BaseMuranoServices implements Muran
 
         MapEntity result = post(MapEntity.class, uri("/environments/%s/actions/%s", envId, actionId))
                 .entity(entity)
-                .execute();
+                .execute(ExecutionOptions.propagate404());
 
         return (String) result.get("task_id");
     }

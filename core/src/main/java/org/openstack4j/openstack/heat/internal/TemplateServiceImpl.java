@@ -48,7 +48,7 @@ public class TemplateServiceImpl extends BaseHeatServices implements TemplateSer
         Objects.requireNonNull(template);
 
         try {
-            post(Map.class, uri("/validate")).entity(template).execute();
+            post(Map.class, uri("/validate")).entity(template).execute(ExecutionOptions.propagate404());
         } catch (RuntimeException re) {
             return TemplateResponse.fail(re.getMessage());
         }

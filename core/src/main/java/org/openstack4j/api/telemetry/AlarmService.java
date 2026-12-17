@@ -29,6 +29,8 @@ public interface AlarmService extends RestService {
 
     /**
      * Update a specified alarm
+     *
+     * @throws org.openstack4j.api.exceptions.ResponseException with status 404 when the alarm does not exist
      */
     void update(String id, Alarm a);
 

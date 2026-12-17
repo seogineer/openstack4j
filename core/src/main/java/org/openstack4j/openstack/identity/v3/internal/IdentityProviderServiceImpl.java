@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.Objects;
 
 import org.openstack4j.api.identity.v3.IdentityProviderService;
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.model.common.ActionResponse;
 import org.openstack4j.model.identity.v3.FederationProtocol;
 import org.openstack4j.model.identity.v3.IdentityProvider;
@@ -32,12 +33,12 @@ public class IdentityProviderServiceImpl extends BaseIdentityServices implements
 
     @Override
     public IdentityProvider create(String id, Map<String, Object> attributes) {
-        return put(KeystoneIdentityProvider.class, idp(id)).entity(JsonBody.of("identity_provider", attributes == null ? Collections.emptyMap() : attributes)).execute();
+        return put(KeystoneIdentityProvider.class, idp(id)).entity(JsonBody.of("identity_provider", attributes == null ? Collections.emptyMap() : attributes)).execute(ExecutionOptions.propagate404());
     }
 
     @Override
     public IdentityProvider update(String id, Map<String, Object> attributes) {
-        return patch(KeystoneIdentityProvider.class, idp(id)).entity(JsonBody.of("identity_provider", Objects.requireNonNull(attributes))).execute();
+        return patch(KeystoneIdentityProvider.class, idp(id)).entity(JsonBody.of("identity_provider", Objects.requireNonNull(attributes))).execute(ExecutionOptions.propagate404());
     }
 
     @Override public ActionResponse delete(String id) { return deleteWithResponse(idp(id)).execute(); }
@@ -47,13 +48,13 @@ public class IdentityProviderServiceImpl extends BaseIdentityServices implements
     @Override
     public FederationProtocol createProtocol(String idpId, String protocolId, String mappingId) {
         return put(KeystoneFederationProtocol.class, protocol(idpId, protocolId))
-                .entity(JsonBody.of("protocol", Collections.singletonMap("mapping_id", Objects.requireNonNull(mappingId)))).execute();
+                .entity(JsonBody.of("protocol", Collections.singletonMap("mapping_id", Objects.requireNonNull(mappingId)))).execute(ExecutionOptions.propagate404());
     }
 
     @Override
     public FederationProtocol updateProtocol(String idpId, String protocolId, String mappingId) {
         return patch(KeystoneFederationProtocol.class, protocol(idpId, protocolId))
-                .entity(JsonBody.of("protocol", Collections.singletonMap("mapping_id", Objects.requireNonNull(mappingId)))).execute();
+                .entity(JsonBody.of("protocol", Collections.singletonMap("mapping_id", Objects.requireNonNull(mappingId)))).execute(ExecutionOptions.propagate404());
     }
 
     @Override public ActionResponse deleteProtocol(String idpId, String protocolId) { return deleteWithResponse(protocol(idpId, protocolId)).execute(); }

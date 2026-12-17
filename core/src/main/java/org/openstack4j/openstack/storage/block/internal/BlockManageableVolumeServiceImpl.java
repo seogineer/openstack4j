@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.model.common.ActionResponse;
 import org.openstack4j.openstack.internal.microversion.JsonBody;
 import org.openstack4j.openstack.internal.microversion.MicroVersions;
@@ -45,6 +46,6 @@ public class BlockManageableVolumeServiceImpl extends BaseBlockStorageServices i
         requireMicroVersion("Manageable volumes", V(8));
         if (request.getCluster() != null)
             requireMicroVersion("Manage to a cluster", V(16));
-        return post(CinderVolume.class, uri("/manageable_volumes")).entity(JsonBody.of("volume", request.toMap())).execute();
+        return post(CinderVolume.class, uri("/manageable_volumes")).entity(JsonBody.of("volume", request.toMap())).execute(ExecutionOptions.propagate404());
     }
 }

@@ -1,5 +1,6 @@
 package org.openstack4j.openstack.identity.v3.internal;
 
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.openstack.identity.v3.domain.KeystoneRoleInference.RoleInferenceResponse;
 import org.openstack4j.openstack.identity.v3.domain.KeystoneRoleInference.RoleInferences;
 import org.openstack4j.openstack.identity.v3.domain.KeystoneRoleInference;
@@ -250,7 +251,7 @@ public class RoleServiceImpl extends BaseIdentityServices implements RoleService
 
     @Override public RoleInference getImpliedRole(String prior, String implied) { return inference(get(RoleInferenceResponse.class, implies(prior, implied)).execute()); }
     @Override public ActionResponse checkImpliedRole(String prior, String implied) { return head(ActionResponse.class, implies(prior, implied)).execute(); }
-    @Override public RoleInference createImpliedRole(String prior, String implied) { return inference(put(RoleInferenceResponse.class, implies(prior, implied)).execute()); }
+    @Override public RoleInference createImpliedRole(String prior, String implied) { return inference(put(RoleInferenceResponse.class, implies(prior, implied)).execute(ExecutionOptions.propagate404())); }
     @Override public ActionResponse deleteImpliedRole(String prior, String implied) { return deleteWithResponse(implies(prior, implied)).execute(); }
     @Override public List<? extends RoleInference> listRoleInferences() { return get(RoleInferences.class, uri("/role_inferences")).execute().getList(); }
 }

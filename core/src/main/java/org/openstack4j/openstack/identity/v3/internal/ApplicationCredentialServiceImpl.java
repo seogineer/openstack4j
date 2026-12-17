@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Objects;
 
 import org.openstack4j.api.identity.v3.ApplicationCredentialService;
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.model.common.ActionResponse;
 import org.openstack4j.model.identity.v3.ApplicationCredential;
 import org.openstack4j.model.identity.v3.options.ApplicationCredentialCreate;
@@ -34,7 +35,7 @@ public class ApplicationCredentialServiceImpl extends BaseIdentityServices imple
         Objects.requireNonNull(userId);
         Objects.requireNonNull(create);
         return post(KeystoneApplicationCredential.class, uri("/users/%s/application_credentials", userId))
-                .entity(JsonBody.of("application_credential", create.toMap())).execute();
+                .entity(JsonBody.of("application_credential", create.toMap())).execute(ExecutionOptions.propagate404());
     }
 
     @Override

@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.model.common.ActionResponse;
 import org.openstack4j.openstack.internal.microversion.JsonBody;
 import org.openstack4j.openstack.internal.microversion.MicroVersions;
@@ -38,14 +39,14 @@ public class BlockQosSpecServiceImpl extends BaseBlockStorageServices implements
         body.put("name", name);
         if (specs != null)
             body.putAll(specs);
-        return post(CinderQosSpec.class, uri("/qos-specs")).entity(JsonBody.of("qos_specs", body)).execute();
+        return post(CinderQosSpec.class, uri("/qos-specs")).entity(JsonBody.of("qos_specs", body)).execute(ExecutionOptions.propagate404());
     }
 
     @Override
     public QosSpec update(String qosSpecId, Map<String, String> specs) {
         Objects.requireNonNull(qosSpecId);
         Objects.requireNonNull(specs);
-        return put(CinderQosSpec.class, uri("/qos-specs/%s", qosSpecId)).entity(JsonBody.of("qos_specs", specs)).execute();
+        return put(CinderQosSpec.class, uri("/qos-specs/%s", qosSpecId)).entity(JsonBody.of("qos_specs", specs)).execute(ExecutionOptions.propagate404());
     }
 
     @Override

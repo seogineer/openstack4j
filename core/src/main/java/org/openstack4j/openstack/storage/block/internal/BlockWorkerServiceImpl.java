@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.model.common.ActionResponse;
 import org.openstack4j.openstack.internal.microversion.JsonBody;
 import org.openstack4j.openstack.internal.microversion.MicroVersions;
@@ -22,6 +23,6 @@ public class BlockWorkerServiceImpl extends BaseBlockStorageServices implements 
     public WorkerCleanup cleanup(WorkerCleanupRequest request) {
         Objects.requireNonNull(request);
         requireMicroVersion("Worker cleanup", V(24));
-        return post(CinderWorkerCleanup.class, uri("/workers/cleanup")).entity(JsonBody.of(request.toMap())).execute();
+        return post(CinderWorkerCleanup.class, uri("/workers/cleanup")).entity(JsonBody.of(request.toMap())).execute(ExecutionOptions.propagate404());
     }
 }

@@ -1,5 +1,6 @@
 package org.openstack4j.openstack.networking.internal.ext;
 
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.openstack.internal.microversion.JsonBody;
 import org.openstack4j.model.network.options.PortForwardingUpdate;
 import java.util.Objects;
@@ -66,6 +67,6 @@ public class PortForwardingServiceImpl extends BaseNetworkingServices implements
     @Override
     public PortForwarding update(String floatingIpId, String id, PortForwardingUpdate update) {
         return put(FloatingIPPortForwarding.class, uri("/floatingips/%s/port_forwardings/%s", Objects.requireNonNull(floatingIpId), Objects.requireNonNull(id)))
-                .entity(JsonBody.of("port_forwarding", Objects.requireNonNull(update).toMap())).execute();
+                .entity(JsonBody.of("port_forwarding", Objects.requireNonNull(update).toMap())).execute(ExecutionOptions.propagate404());
     }
 }

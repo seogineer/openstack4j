@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.model.common.ActionResponse;
 import org.openstack4j.openstack.internal.microversion.JsonBody;
 import org.openstack4j.openstack.internal.microversion.MicroVersions;
@@ -38,7 +39,7 @@ public class BlockDefaultTypeServiceImpl extends BaseBlockStorageServices implem
         Objects.requireNonNull(volumeType);
         requireMicroVersion("Default volume types", V(62));
         return put(CinderDefaultVolumeType.class, uri("/default-types/%s", projectId))
-                .entity(JsonBody.of("default_type", Collections.singletonMap("volume_type", volumeType))).execute();
+                .entity(JsonBody.of("default_type", Collections.singletonMap("volume_type", volumeType))).execute(ExecutionOptions.propagate404());
     }
 
     @Override

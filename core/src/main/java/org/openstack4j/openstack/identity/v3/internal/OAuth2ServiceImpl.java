@@ -7,6 +7,7 @@ import java.util.Base64;
 import java.util.Objects;
 
 import org.openstack4j.api.identity.v3.OAuth2Service;
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.model.common.Payloads;
 import org.openstack4j.model.identity.v3.OAuth2AccessToken;
 import org.openstack4j.openstack.identity.v3.domain.KeystoneOAuth2AccessToken;
@@ -24,6 +25,6 @@ public class OAuth2ServiceImpl extends BaseIdentityServices implements OAuth2Ser
                 // entity(Payload) resets the content type to octet-stream, so set the form type after it
                 .entity(Payloads.create(new ByteArrayInputStream(form)))
                 .contentType("application/x-www-form-urlencoded")
-                .execute();
+                .execute(ExecutionOptions.propagate404());
     }
 }

@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Objects;
 
 import org.openstack4j.api.telemetry.AlarmAodhService;
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.model.common.ActionResponse;
 import org.openstack4j.model.telemetry.Alarm;
 import org.openstack4j.openstack.telemetry.domain.CeilometerAlarm;
@@ -38,7 +39,7 @@ public class AlarmAodhServiceImpl extends BaseTelemetryAodhServices implements A
         Objects.requireNonNull(alarmId);
         Objects.requireNonNull(alarm);
 
-        put(CeilometerAlarm.class, uri("/alarms/%s", alarmId)).entity(alarm).execute();
+        put(CeilometerAlarm.class, uri("/alarms/%s", alarmId)).entity(alarm).execute(ExecutionOptions.propagate404());
     }
 
     /**

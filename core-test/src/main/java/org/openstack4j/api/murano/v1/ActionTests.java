@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.openstack4j.api.AbstractTest;
+import org.openstack4j.api.exceptions.ClientResponseException;
 import org.openstack4j.model.murano.v1.domain.ActionInfo;
 import org.openstack4j.model.murano.v1.domain.ActionResult;
 import org.testng.annotations.Test;
@@ -14,6 +15,7 @@ import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertFalse;
 import static org.testng.Assert.assertNotNull;
 import static org.testng.Assert.assertNull;
+import static org.testng.Assert.expectThrows;
 
 /**
  * @author nmakhotkin
@@ -115,5 +117,13 @@ public class ActionTests extends AbstractTest {
     @Override
     protected Service service() {
         return Service.APP_CATALOG;
+    }
+
+    public void castRaises404() {
+        respondWith(404, "{\"message\": \"it is gone\"}");
+
+        ClientResponseException e = expectThrows(ClientResponseException.class, () -> osv3().murano().actions().cast(envId, actionId));
+
+        assertEquals(e.getStatus(), 404);
     }
 }

@@ -1,5 +1,6 @@
 package org.openstack4j.openstack.compute.internal;
 
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.openstack.compute.functions.ToActionResponseFunction;
 
 import org.openstack4j.openstack.compute.domain.JsonBody;
@@ -122,7 +123,7 @@ public class ServicesServiceImpl extends BaseComputeServices implements Services
         Objects.requireNonNull(serviceId);
         Objects.requireNonNull(update);
         requireMicroVersion("Updating a service by id", V(53));
-        return put(ExtService.class, uri("/os-services/%s", serviceId)).entity(JsonBody.of(update.toMap())).execute();
+        return put(ExtService.class, uri("/os-services/%s", serviceId)).entity(JsonBody.of(update.toMap())).execute(ExecutionOptions.propagate404());
     }
 
     @Override
@@ -140,6 +141,6 @@ public class ServicesServiceImpl extends BaseComputeServices implements Services
         body.put("binary", binary);
         body.put("host", host);
         body.put("disabled_reason", reason);
-        return capped(put(ExtService.class, uri("/os-services/disable-log-reason")), V(52)).entity(JsonBody.of(body)).execute();
+        return capped(put(ExtService.class, uri("/os-services/disable-log-reason")), V(52)).entity(JsonBody.of(body)).execute(ExecutionOptions.propagate404());
     }
 }
