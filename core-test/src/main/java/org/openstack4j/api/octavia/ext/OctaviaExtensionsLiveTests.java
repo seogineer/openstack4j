@@ -2,6 +2,7 @@ package org.openstack4j.api.octavia.ext;
 
 import org.openstack4j.api.OSClient.OSClientV3;
 import org.openstack4j.api.exceptions.ClientResponseException;
+import org.openstack4j.api.types.ServiceType;
 import org.openstack4j.model.common.Identifier;
 import org.openstack4j.model.octavia.ext.AvailabilityZoneProfile;
 import org.openstack4j.model.octavia.ext.FlavorProfile;
@@ -35,6 +36,12 @@ public class OctaviaExtensionsLiveTests {
                 ? OSFactory.builderV3().endpoint(authUrl).token(token).scopeToProject(project, projectDomain).authenticate()
                 : OSFactory.builderV3().endpoint(authUrl).credentials(env("OS_USERNAME", null), env("OS_PASSWORD", null),
                 Identifier.byName(env("OS_USER_DOMAIN_NAME", "Default"))).scopeToProject(project, projectDomain).authenticate();
+        requireService(ServiceType.OCTAVIA);
+    }
+
+    private void requireService(ServiceType type) {
+        if (os.getToken().getCatalog().stream().noneMatch(s -> ServiceType.forCatalogEntry(s.getType(), s.getName()) == type))
+            throw new SkipException(type + " not in the service catalog");
     }
 
     private static String env(String name, String fallback) {

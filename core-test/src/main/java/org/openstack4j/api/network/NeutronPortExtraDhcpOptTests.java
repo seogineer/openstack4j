@@ -87,6 +87,20 @@ public class NeutronPortExtraDhcpOptTests extends AbstractNetworkingExtTest {
         Assert.assertEquals(keys(opts.get(0)), set("opt_name", "opt_value"), opts.toString());
     }
 
+    /** Neutron deletes an option on {"opt_value": null} and answers 400 when the key is missing. */
+    public void nullOptValueIsSentToDeleteTheOption() throws Exception {
+        respondWith(200, PORT_PLAIN);
+        Port port = Builders.port().name("x")
+                .extraDhcpOpt(Builders.extraDhcpOpt().optName("tftp-server").optValue(null).ipVersion(6).build()).build();
+        port.setId("p2");
+
+        osv3().networking().port().update(port);
+
+        JsonNode opt = body(expect("PUT", "/ports/p2")).get("port").get("extra_dhcp_opts").get(0);
+        Assert.assertEquals(keys(opt), set("opt_name", "opt_value", "ip_version"), opt.toString());
+        Assert.assertTrue(opt.get("opt_value").isNull(), opt.toString());
+    }
+
     public void getThenUpdateKeepsIpVersion() throws Exception {
         respondWith(200, PORT_WITH_OPTS);
         respondWith(200, PORT_WITH_OPTS);

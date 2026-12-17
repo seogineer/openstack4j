@@ -1,5 +1,6 @@
 package org.openstack4j.openstack.networking.domain;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import org.openstack4j.model.network.ExtraDhcpOptCreate;
 import org.openstack4j.model.network.builder.ExtraDhcpOptBuilder;
@@ -11,6 +12,8 @@ public class NeutronExtraDhcpOptCreate implements ExtraDhcpOptCreate {
 
     // {"opt_value": "testfile.1", "opt_name": "bootfile-name"}
 
+    // Neutron 은 이 키를 필수로 요구하고, null 이면 옵션을 삭제한다
+    @JsonInclude(JsonInclude.Include.ALWAYS)
     @JsonProperty("opt_value")
     public String opt_value;
     @JsonProperty("opt_name")

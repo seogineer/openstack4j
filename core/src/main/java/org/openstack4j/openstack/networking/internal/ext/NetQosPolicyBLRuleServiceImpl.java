@@ -38,14 +38,14 @@ public class NetQosPolicyBLRuleServiceImpl extends BaseNetworkingServices implem
         checkNotNull(bandwidthLimitRule.getId(), "netQosPolicy rule id must not be null");
         return put(NeutronNetQosPolicyBandwidthLimitRule.class, uri("/qos/policies/%s/bandwidth_limit_rules/%s",
                 policyId, bandwidthLimitRule.getId()))
-                .entity(bandwidthLimitRule).execute();
+                .entity(bandwidthLimitRule).execute(NeutronExecution.propagate404());
     }
 
     @Override
     public NetQosPolicyBandwidthLimitRule create(String policyId, NetQosPolicyBandwidthLimitRule bandwidthLimitRule) {
         checkNotNull(policyId, "qos policyId must not be null");
         checkNotNull(bandwidthLimitRule, "netQosPolicy ruleId must not be null");
-        return post(NeutronNetQosPolicyBandwidthLimitRule.class, uri("/qos/policies/%s/bandwidth_limit_rules", policyId)).entity(bandwidthLimitRule).execute();
+        return post(NeutronNetQosPolicyBandwidthLimitRule.class, uri("/qos/policies/%s/bandwidth_limit_rules", policyId)).entity(bandwidthLimitRule).execute(NeutronExecution.propagate404());
     }
 
     /**

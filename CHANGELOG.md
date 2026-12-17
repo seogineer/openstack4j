@@ -1,6 +1,8 @@
 ## 4.17.0
 
-- Neutron `netQosPolicy().create(policy)` 가 404(qos extension 꺼짐)에 `null` 을 돌려주던 문제를 고침 — 이제 상태 404 의 `ResponseException` 을 던짐. `get`·`list`·`update`·`delete` 의 404 동작은 이전과 같음
+- Neutron `netQosPolicy()` 와 `netQosPolicyBandwidthLimitRule()` 의 `create`·`update` 가 404(qos extension 꺼짐, 없는 policy·rule)에 `null` 을 돌려주던 문제를 고침 — 이제 상태 404 의 `ResponseException` 을 던짐. `get`·`list`·`delete` 의 404 동작은 이전과 같음
+- Neutron port update 로 `extra_dhcp_opts` 의 옵션을 지울 수 있음: `Builders.extraDhcpOpt().optName(...).optValue(null)` 이 `"opt_value": null` 을 보냄(IPv6 옵션은 `ipVersion(6)` 도 지정). 이전에는 `opt_value` 키가 빠져 Neutron 이 400 으로 거절했음
+- 테스트: Octavia·QoS live 테스트는 서비스나 extension 이 없으면 실패하지 않고 skip
 
 ## 4.16.0
 
