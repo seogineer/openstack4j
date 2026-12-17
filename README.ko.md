@@ -21,18 +21,18 @@ Maven:
 <dependency>
     <groupId>io.github.seogineer</groupId>
     <artifactId>openstack4j</artifactId>
-    <version>4.17.0</version>
+    <version>4.18.0</version>
 </dependency>
 ```
 
 Gradle (Kotlin DSL / Groovy DSL):
 
 ```kotlin
-implementation("io.github.seogineer:openstack4j:4.17.0")
+implementation("io.github.seogineer:openstack4j:4.18.0")
 ```
 
 ```groovy
-implementation 'io.github.seogineer:openstack4j:4.17.0'
+implementation 'io.github.seogineer:openstack4j:4.18.0'
 ```
 
 `openstack4j` 는 core 와 Apache HttpClient 5 connector 를 함께 끌어오는 아티팩트입니다. 다른 connector 를 쓰려면 [connectors/README.md](connectors/README.md) 를 보세요.
@@ -55,13 +55,13 @@ Spring Boot 3.5 와 함께 쓰는 구성을 CI 에서 확인합니다(`examples/
 
 ### 없는 자원(404)
 
-이 포크에서 추가한 API 는 서버가 404 를 줄 때 다음 규칙을 따르고, 메서드마다 Javadoc 에 자기 동작을 적어 둡니다.
+이 포크에서 추가한 API 는 서버가 404 를 줄 때 다음 규칙을 따르고, 예외가 있으면 Javadoc 에 적어 둡니다.
 
-- 엔티티 단건 `get` 은 `null` 을 돌려줍니다.
-- 목록, 생성, 수정, 그리고 엔티티의 일부(state, console, indicator, parameter, output …)를 읽는 메서드는 상태 404 의 `ResponseException` 을 던집니다. 부모가 없는 것을 빈 값으로 오해하지 않게 하기 위해서입니다.
+- id 나 key 로 엔티티나 값 하나를 찾는 조회(`get`, `metadataItem`, `getDefault` …)는 `null` 을 돌려줍니다.
+- 목록, 생성, 수정, 그리고 엔티티의 일부(metadata, tags, state, console, indicator, parameter, output …)를 읽는 메서드는 상태 404 의 `ResponseException` 을 던집니다. 부모가 없는 것을 빈 값으로 오해하지 않게 하기 위해서입니다.
 - `ActionResponse` 를 돌려주는 메서드는 코드 404 의 실패 응답을 돌려줍니다.
 
-원본(upstream)에서 이어받은 API 는 예전 동작(대개 404 에 `null` 이나 빈 목록)을 유지합니다.
+원본(upstream)에서 이어받은 API 와, 포크가 그 메서드에 추가한 오버로드(`servers().list(options)` 등)는 원본의 동작(대개 404 에 `null` 이나 빈 목록)을 유지합니다.
 
 ## Placement
 
