@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.model.common.ActionResponse;
 import org.openstack4j.openstack.internal.microversion.JsonBody;
 import org.openstack4j.openstack.internal.microversion.MicroVersions;
@@ -43,6 +44,6 @@ public class BlockManageableSnapshotServiceImpl extends BaseBlockStorageServices
     public VolumeSnapshot manage(SnapshotManageRequest request) {
         Objects.requireNonNull(request);
         requireMicroVersion("Manageable snapshots", V(8));
-        return post(CinderVolumeSnapshot.class, uri("/manageable_snapshots")).entity(JsonBody.of("snapshot", request.toMap())).execute();
+        return post(CinderVolumeSnapshot.class, uri("/manageable_snapshots")).entity(JsonBody.of("snapshot", request.toMap())).execute(ExecutionOptions.propagate404());
     }
 }

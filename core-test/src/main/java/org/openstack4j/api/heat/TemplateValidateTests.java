@@ -100,4 +100,13 @@ public class TemplateValidateTests extends AbstractHeatExtTest {
         Assert.assertTrue(valid.isValid(), String.valueOf(valid.getMessage()));
         Assert.assertFalse(invalid.isValid());
     }
+
+    public void validateTemplateIsNotValidOn404() throws Exception {
+        respondWith(404, "{\"code\":404,\"error\":{\"message\":\"it is gone\"},\"title\":\"Not Found\"}");
+
+        TemplateResponse response = osv3().heat().templates().validateTemplate(Builders.template().templateJson(TEMPLATE).build());
+
+        takeRequest();
+        Assert.assertFalse(response.isValid());
+    }
 }

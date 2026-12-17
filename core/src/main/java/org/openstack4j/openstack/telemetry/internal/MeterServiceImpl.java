@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Objects;
 
 import org.openstack4j.api.telemetry.MeterService;
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.model.telemetry.Meter;
 import org.openstack4j.model.telemetry.MeterSample;
 import org.openstack4j.model.telemetry.SampleCriteria;
@@ -110,6 +111,6 @@ public class MeterServiceImpl extends BaseTelemetryServices implements MeterServ
     @Override
     public void putSamples(List<MeterSample> sampleList, String meterName) {
         ListEntity<MeterSample> listEntity = new ListEntity<MeterSample>(sampleList);
-        post(Void.class, uri("/meters/%s", meterName)).entity(listEntity).execute();
+        post(Void.class, uri("/meters/%s", meterName)).entity(listEntity).execute(ExecutionOptions.propagate404());
     }
 }

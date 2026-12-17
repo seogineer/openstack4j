@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.Objects;
 
 import org.openstack4j.api.storage.BlockAttachmentService;
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.model.common.ActionResponse;
 import org.openstack4j.model.storage.block.VolumeAttachmentRecord;
 import org.openstack4j.model.storage.block.options.AttachmentListOptions;
@@ -51,7 +52,7 @@ public class BlockAttachmentServiceImpl extends BaseBlockStorageServices impleme
         if (instanceId != null) attachment.put("instance_uuid", instanceId);
         if (connector != null) attachment.put("connector", connector);
         if (mode != null) attachment.put("mode", mode);
-        return post(CinderAttachment.class, uri("/attachments")).entity(JsonBody.of("attachment", attachment)).execute();
+        return post(CinderAttachment.class, uri("/attachments")).entity(JsonBody.of("attachment", attachment)).execute(ExecutionOptions.propagate404());
     }
 
     @Override
@@ -60,7 +61,7 @@ public class BlockAttachmentServiceImpl extends BaseBlockStorageServices impleme
         Objects.requireNonNull(connector);
         requireMicroVersion("Attachments", V(27));
         return put(CinderAttachment.class, uri("/attachments/%s", attachmentId))
-                .entity(JsonBody.of("attachment", Collections.singletonMap("connector", connector))).execute();
+                .entity(JsonBody.of("attachment", Collections.singletonMap("connector", connector))).execute(ExecutionOptions.propagate404());
     }
 
     @Override

@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Objects;
 
 import org.openstack4j.api.identity.v3.TrustService;
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.model.common.ActionResponse;
 import org.openstack4j.model.identity.v3.Role;
 import org.openstack4j.model.identity.v3.Trust;
@@ -36,7 +37,7 @@ public class TrustServiceImpl extends BaseIdentityServices implements TrustServi
 
     @Override
     public Trust create(TrustCreate create) {
-        return post(KeystoneTrust.class, TRUSTS).entity(JsonBody.of("trust", Objects.requireNonNull(create).toMap())).execute();
+        return post(KeystoneTrust.class, TRUSTS).entity(JsonBody.of("trust", Objects.requireNonNull(create).toMap())).execute(ExecutionOptions.propagate404());
     }
 
     @Override

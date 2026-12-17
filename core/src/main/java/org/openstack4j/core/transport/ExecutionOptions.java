@@ -2,6 +2,8 @@ package org.openstack4j.core.transport;
 
 import java.util.function.Function;
 
+import org.openstack4j.core.transport.propagation.PropagateOnStatus;
+
 /**
  * HTTP Execution Options
  *
@@ -27,6 +29,13 @@ public class ExecutionOptions<R> {
 
     public static <R> ExecutionOptions<R> create(Function<HttpResponse, R> parser, PropagateResponse propagateResponse) {
         return new ExecutionOptions<R>(parser, propagateResponse);
+    }
+
+    /**
+     * @return options that raise a 404 instead of turning it into null or an empty list
+     */
+    public static <R> ExecutionOptions<R> propagate404() {
+        return create(PropagateOnStatus.on(404));
     }
 
     /**

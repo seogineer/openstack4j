@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.model.common.ActionResponse;
 import org.openstack4j.openstack.internal.microversion.JsonBody;
 import org.openstack4j.openstack.internal.microversion.MicroVersions;
@@ -54,7 +55,7 @@ public class BlockVolumeTransferV3ServiceImpl extends BaseBlockStorageServices i
         body.put("volume_id", volumeId);
         if (name != null) body.put("name", name);
         if (noSnapshots != null) body.put("no_snapshots", noSnapshots);
-        return post(CinderVolumeTransfer.class, uri("/volume-transfers")).entity(JsonBody.of("transfer", body)).execute();
+        return post(CinderVolumeTransfer.class, uri("/volume-transfers")).entity(JsonBody.of("transfer", body)).execute(ExecutionOptions.propagate404());
     }
 
     @Override
@@ -62,7 +63,7 @@ public class BlockVolumeTransferV3ServiceImpl extends BaseBlockStorageServices i
         Objects.requireNonNull(transferId);
         Objects.requireNonNull(authKey);
         requireMicroVersion("Volume transfers API", V(55));
-        return post(CinderVolumeTransfer.class, uri("/volume-transfers/%s/accept", transferId)).entity(CinderVolumeTransferAccept.create(authKey)).execute();
+        return post(CinderVolumeTransfer.class, uri("/volume-transfers/%s/accept", transferId)).entity(CinderVolumeTransferAccept.create(authKey)).execute(ExecutionOptions.propagate404());
     }
 
     @Override

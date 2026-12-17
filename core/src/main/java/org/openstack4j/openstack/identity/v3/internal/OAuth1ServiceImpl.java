@@ -10,6 +10,7 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 import org.openstack4j.api.identity.v3.OAuth1Service;
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.model.common.ActionResponse;
 import org.openstack4j.model.identity.v3.OAuth1AccessToken;
 import org.openstack4j.model.identity.v3.OAuth1Consumer;
@@ -37,13 +38,13 @@ public class OAuth1ServiceImpl extends BaseIdentityServices implements OAuth1Ser
     public OAuth1Consumer createConsumer(String description) {
         Map<String, Object> fields = new LinkedHashMap<>();
         if (description != null) fields.put("description", description);
-        return post(KeystoneOAuth1Consumer.class, CONSUMERS).entity(JsonBody.of("consumer", fields)).execute();
+        return post(KeystoneOAuth1Consumer.class, CONSUMERS).entity(JsonBody.of("consumer", fields)).execute(ExecutionOptions.propagate404());
     }
 
     @Override
     public OAuth1Consumer updateConsumer(String id, String description) {
         return patch(KeystoneOAuth1Consumer.class, CONSUMERS, "/", Objects.requireNonNull(id))
-                .entity(JsonBody.of("consumer", Collections.singletonMap("description", description))).execute();
+                .entity(JsonBody.of("consumer", Collections.singletonMap("description", description))).execute(ExecutionOptions.propagate404());
     }
 
     @Override public ActionResponse deleteConsumer(String id) { return deleteWithResponse(CONSUMERS, "/", Objects.requireNonNull(id)).execute(); }
@@ -80,7 +81,7 @@ public class OAuth1ServiceImpl extends BaseIdentityServices implements OAuth1Ser
     public String authorize(String requestTokenKey, List<String> roleIds) {
         List<Map<String, String>> roles = roleIds.stream().map(id -> Collections.singletonMap("id", id)).collect(Collectors.toList());
         Map<String, Object> response = put(Map.class, "/OS-OAUTH1/authorize/", Objects.requireNonNull(requestTokenKey))
-                .entity(JsonBody.of(Collections.singletonMap("roles", roles))).execute();
+                .entity(JsonBody.of(Collections.singletonMap("roles", roles))).execute(ExecutionOptions.propagate404());
         Object token = response == null ? null : response.get("token");
         return token instanceof Map ? (String) ((Map<String, Object>) token).get("oauth_verifier") : null;
     }

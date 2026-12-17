@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.Objects;
 
 import org.openstack4j.api.identity.v3.ServiceProviderService;
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.model.common.ActionResponse;
 import org.openstack4j.model.identity.v3.ServiceProvider;
 import org.openstack4j.openstack.identity.v3.domain.KeystoneServiceProvider;
@@ -24,12 +25,12 @@ public class ServiceProviderServiceImpl extends BaseIdentityServices implements 
 
     @Override
     public ServiceProvider create(String id, Map<String, Object> attributes) {
-        return put(KeystoneServiceProvider.class, provider(id)).entity(JsonBody.of("service_provider", Objects.requireNonNull(attributes))).execute();
+        return put(KeystoneServiceProvider.class, provider(id)).entity(JsonBody.of("service_provider", Objects.requireNonNull(attributes))).execute(ExecutionOptions.propagate404());
     }
 
     @Override
     public ServiceProvider update(String id, Map<String, Object> attributes) {
-        return patch(KeystoneServiceProvider.class, provider(id)).entity(JsonBody.of("service_provider", Objects.requireNonNull(attributes))).execute();
+        return patch(KeystoneServiceProvider.class, provider(id)).entity(JsonBody.of("service_provider", Objects.requireNonNull(attributes))).execute(ExecutionOptions.propagate404());
     }
 
     @Override public ActionResponse delete(String id) { return deleteWithResponse(provider(id)).execute(); }

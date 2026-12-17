@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.model.common.ActionResponse;
 import org.openstack4j.openstack.internal.microversion.JsonBody;
 import org.openstack4j.openstack.internal.microversion.MicroVersions;
@@ -51,13 +52,13 @@ public class BlockClusterServiceImpl extends BaseBlockStorageServices implements
     @Override
     public StorageCluster enable(String name, String binary) {
         requireMicroVersion("Clusters", V(7));
-        return put(CinderCluster.class, uri("/clusters/enable")).entity(JsonBody.of(body(name, binary, null))).execute();
+        return put(CinderCluster.class, uri("/clusters/enable")).entity(JsonBody.of(body(name, binary, null))).execute(ExecutionOptions.propagate404());
     }
 
     @Override
     public StorageCluster disable(String name, String binary, String reason) {
         requireMicroVersion("Clusters", V(7));
-        return put(CinderCluster.class, uri("/clusters/disable")).entity(JsonBody.of(body(name, binary, reason))).execute();
+        return put(CinderCluster.class, uri("/clusters/disable")).entity(JsonBody.of(body(name, binary, reason))).execute(ExecutionOptions.propagate404());
     }
 
     private static Map<String, Object> body(String name, String binary, String reason) {

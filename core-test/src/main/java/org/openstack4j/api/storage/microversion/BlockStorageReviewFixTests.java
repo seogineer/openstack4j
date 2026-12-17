@@ -74,21 +74,4 @@ public class BlockStorageReviewFixTests extends AbstractBlockStorageMicroVersion
         Map<String, String> params = VolumeListOptions.create().metadata(Collections.singletonMap("owner", "O'Brien\\x")).toQueryParams();
         Assert.assertEquals(params.get("metadata"), "{'owner': 'O\\'Brien\\\\x'}");
     }
-
-    public void metadataSettersReturnEmptyOnNotFound() throws Exception {
-        respondWith(404, "{\"itemNotFound\": {\"message\": \"gone\", \"code\": 404}}");
-        respondWith(404, "{\"itemNotFound\": {\"message\": \"gone\", \"code\": 404}}");
-        respondWith(404, "{\"itemNotFound\": {\"message\": \"gone\", \"code\": 404}}");
-
-        Map<String, String> set = osv3().blockStorage().volumes().setMetadata(VOLUME, Collections.singletonMap("k", "v"));
-        Map<String, String> image = osv3().blockStorage().volumes().setImageMetadata(VOLUME, Collections.singletonMap("k", "v"));
-        Map<String, String> specs = osv3().blockStorage().volumeTypes().setExtraSpecs("t1", Collections.singletonMap("k", "v"));
-
-        takeRequest();
-        takeRequest();
-        takeRequest();
-        Assert.assertTrue(set.isEmpty());
-        Assert.assertTrue(image.isEmpty());
-        Assert.assertTrue(specs.isEmpty());
-    }
 }

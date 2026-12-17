@@ -1,6 +1,7 @@
 package org.openstack4j.openstack.storage.block.internal;
 
 import org.openstack4j.api.storage.BlockQuotaSetService;
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.model.common.ActionResponse;
 import org.openstack4j.model.storage.block.BlockQuotaSet;
 import org.openstack4j.model.storage.block.BlockQuotaSetUsage;
@@ -83,6 +84,6 @@ public class BlockQuotaSetServiceImpl extends BaseBlockStorageServices implement
     public BlockQuotaSet updateQuotaClass(String className, BlockQuotaSet quota) {
         Objects.requireNonNull(className, "Quota class cannot be null");
         Objects.requireNonNull(quota, "Quota cannot be null");
-        return put(CinderBlockQuotaSetClass.class, uri("/os-quota-class-sets/%s", className)).entity(CinderBlockQuotaSetClass.from(quota)).execute();
+        return put(CinderBlockQuotaSetClass.class, uri("/os-quota-class-sets/%s", className)).entity(CinderBlockQuotaSetClass.from(quota)).execute(ExecutionOptions.propagate404());
     }
 }

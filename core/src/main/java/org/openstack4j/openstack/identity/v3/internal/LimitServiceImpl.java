@@ -7,6 +7,7 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 import org.openstack4j.api.identity.v3.LimitService;
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.model.common.ActionResponse;
 import org.openstack4j.model.identity.v3.Limit;
 import org.openstack4j.model.identity.v3.LimitModel;
@@ -48,7 +49,7 @@ public class LimitServiceImpl extends BaseIdentityServices implements LimitServi
         if (resourceLimit != null) fields.put("resource_limit", resourceLimit);
         if (description != null) fields.put("description", description);
         return patch(KeystoneLimit.class, "/limits/", Objects.requireNonNull(id))
-                .entity(JsonBody.of("limit", fields)).execute();
+                .entity(JsonBody.of("limit", fields)).execute(ExecutionOptions.propagate404());
     }
 
     @Override

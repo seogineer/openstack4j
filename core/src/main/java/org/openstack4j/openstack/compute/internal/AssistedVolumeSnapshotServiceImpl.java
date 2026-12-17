@@ -7,6 +7,7 @@ import java.util.Objects;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.openstack4j.api.compute.AssistedVolumeSnapshotService;
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.model.common.ActionResponse;
 import org.openstack4j.model.compute.AssistedVolumeSnapshot;
 import org.openstack4j.openstack.compute.domain.JsonBody;
@@ -27,7 +28,7 @@ public class AssistedVolumeSnapshotServiceImpl extends BaseComputeServices imple
         snapshot.put("create_info", createInfo);
         return post(NovaAssistedVolumeSnapshot.class, uri("/os-assisted-volume-snapshots"))
                 .entity(JsonBody.of("snapshot", snapshot))
-                .execute();
+                .execute(ExecutionOptions.propagate404());
     }
 
     @Override

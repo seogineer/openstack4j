@@ -56,6 +56,7 @@ public interface MuranoActionService extends RestService {
      * @param envId environment identifier
      * @param actionId action identifier
      * @return String with taskId
+     * @throws org.openstack4j.api.exceptions.ResponseException with status 404 when the environment or action does not exist
      */
     String cast(String envId, String actionId);
 

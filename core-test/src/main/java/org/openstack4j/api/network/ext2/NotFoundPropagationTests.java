@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.openstack4j.model.network.options.ConntrackHelperOptions;
+import org.openstack4j.model.network.options.PortForwardingUpdate;
 import org.openstack4j.model.network.options.SegmentOptions;
 import org.openstack4j.openstack.networking.domain.NeutronHostRoute;
 import org.testng.Assert;
@@ -40,6 +41,8 @@ public class NotFoundPropagationTests extends AbstractNetworkingExtTest {
     public void loggableResourcesWithoutExtension() throws Exception { assertNotFound(() -> osv3().networking().logging().loggableResources()); }
     public void agentRoutersWithoutScheduler() throws Exception { assertNotFound(() -> osv3().networking().agent().listL3Routers("a1")); }
     public void localIpAssociationOnMissingIp() throws Exception { assertNotFound(() -> osv3().networking().localIps().associatePort("missing", "p1", null)); }
+
+    public void portForwardingUpdateOnMissingIp() throws Exception { assertNotFound(() -> osv3().networking().floatingip().portForwarding().update("missing", "pf1", PortForwardingUpdate.create().internalPort(25))); }
 
     public void getOfMissingResourceStaysNull() throws Exception {
         respondWith(404, NOT_FOUND);

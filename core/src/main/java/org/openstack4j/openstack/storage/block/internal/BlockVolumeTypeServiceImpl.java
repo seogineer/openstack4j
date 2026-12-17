@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.model.common.ActionResponse;
 import org.openstack4j.openstack.internal.microversion.JsonBody;
 import org.openstack4j.openstack.internal.microversion.MicroVersions;
@@ -35,7 +36,7 @@ public class BlockVolumeTypeServiceImpl extends BaseBlockStorageServices impleme
 
     @Override public VolumeType get(String id) { return get(CinderVolumeType.class, uri("/types/%s", Objects.requireNonNull(id))).execute(); }
     @Override public VolumeType getDefault() { return get(CinderVolumeType.class, uri("/types/default")).execute(); }
-    @Override public VolumeType create(VolumeType type) { return post(CinderVolumeType.class, uri("/types")).entity(Objects.requireNonNull(type)).execute(); }
+    @Override public VolumeType create(VolumeType type) { return post(CinderVolumeType.class, uri("/types")).entity(Objects.requireNonNull(type)).execute(ExecutionOptions.propagate404()); }
 
     @Override
     public VolumeType update(String id, String name, String description, Boolean isPublic) {
@@ -44,7 +45,7 @@ public class BlockVolumeTypeServiceImpl extends BaseBlockStorageServices impleme
         if (name != null) body.put("name", name);
         if (description != null) body.put("description", description);
         if (isPublic != null) body.put("is_public", isPublic);
-        return put(CinderVolumeType.class, uri("/types/%s", id)).entity(JsonBody.of("volume_type", body)).execute();
+        return put(CinderVolumeType.class, uri("/types/%s", id)).entity(JsonBody.of("volume_type", body)).execute(ExecutionOptions.propagate404());
     }
 
     @Override public ActionResponse delete(String id) { return deleteWithResponse(uri("/types/%s", Objects.requireNonNull(id))).execute(); }
@@ -58,7 +59,7 @@ public class BlockVolumeTypeServiceImpl extends BaseBlockStorageServices impleme
     @Override
     public Map<String, String> setExtraSpecs(String id, Map<String, String> specs) {
         CinderExtraSpecs result = post(CinderExtraSpecs.class, uri("/types/%s/extra_specs", Objects.requireNonNull(id)))
-                .entity(JsonBody.of("extra_specs", Objects.requireNonNull(specs))).execute();
+                .entity(JsonBody.of("extra_specs", Objects.requireNonNull(specs))).execute(ExecutionOptions.propagate404());
         return result == null || result.getExtraSpecs() == null ? Collections.emptyMap() : result.getExtraSpecs();
     }
 
@@ -73,7 +74,7 @@ public class BlockVolumeTypeServiceImpl extends BaseBlockStorageServices impleme
     @SuppressWarnings("unchecked")
     public String updateExtraSpec(String id, String key, String value) {
         Map<String, String> one = put(HashMap.class, uri("/types/%s/extra_specs/%s", Objects.requireNonNull(id), Objects.requireNonNull(key)))
-                .entity(JsonBody.of(Collections.singletonMap(key, value))).execute();
+                .entity(JsonBody.of(Collections.singletonMap(key, value))).execute(ExecutionOptions.propagate404());
         return one == null ? null : one.get(key);
     }
 
@@ -101,7 +102,7 @@ public class BlockVolumeTypeServiceImpl extends BaseBlockStorageServices impleme
         return one == null || one.get(key) == null ? null : String.valueOf(one.get(key));
     }
 
-    @Override public VolumeTypeEncryption createEncryption(String id, VolumeTypeEncryption encryption) { return post(CinderVolumeTypeEncryption.class, uri("/types/%s/encryption", Objects.requireNonNull(id))).entity(Objects.requireNonNull(encryption)).execute(); }
-    @Override public VolumeTypeEncryption updateEncryption(String id, String encryptionId, VolumeTypeEncryption encryption) { return put(CinderVolumeTypeEncryption.class, uri("/types/%s/encryption/%s", Objects.requireNonNull(id), Objects.requireNonNull(encryptionId))).entity(Objects.requireNonNull(encryption)).execute(); }
+    @Override public VolumeTypeEncryption createEncryption(String id, VolumeTypeEncryption encryption) { return post(CinderVolumeTypeEncryption.class, uri("/types/%s/encryption", Objects.requireNonNull(id))).entity(Objects.requireNonNull(encryption)).execute(ExecutionOptions.propagate404()); }
+    @Override public VolumeTypeEncryption updateEncryption(String id, String encryptionId, VolumeTypeEncryption encryption) { return put(CinderVolumeTypeEncryption.class, uri("/types/%s/encryption/%s", Objects.requireNonNull(id), Objects.requireNonNull(encryptionId))).entity(Objects.requireNonNull(encryption)).execute(ExecutionOptions.propagate404()); }
     @Override public ActionResponse deleteEncryption(String id, String encryptionId) { return deleteWithResponse(uri("/types/%s/encryption/%s", id, encryptionId)).execute(); }
 }

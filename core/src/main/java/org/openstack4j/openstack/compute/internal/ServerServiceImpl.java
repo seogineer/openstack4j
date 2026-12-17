@@ -509,7 +509,7 @@ public class ServerServiceImpl extends BaseComputeServices implements ServerServ
     public Map<String, String> setMetadata(String serverId, Map<String, String> metadata) {
         Objects.requireNonNull(serverId);
         Objects.requireNonNull(metadata);
-        return post(Metadata.class, uri("/servers/%s/metadata", serverId)).entity(Metadata.toMetadata(metadata)).execute();
+        return post(Metadata.class, uri("/servers/%s/metadata", serverId)).entity(Metadata.toMetadata(metadata)).execute(ExecutionOptions.propagate404());
     }
 
     /**
@@ -775,7 +775,7 @@ public class ServerServiceImpl extends BaseComputeServices implements ServerServ
             requireMicroVersion("spice-direct remote console", V(99));
         return post(NovaRemoteConsole.class, uri("/servers/%s/remote-consoles", serverId))
                 .entity(new NovaRemoteConsole(protocol, type))
-                .execute();
+                .execute(ExecutionOptions.propagate404());
     }
 
     @Override
@@ -808,7 +808,7 @@ public class ServerServiceImpl extends BaseComputeServices implements ServerServ
         server.put("pinned_availability_zone", availabilityZone);
         return put(NovaServer.class, uri("/servers/%s", serverId))
                 .entity(JsonBody.of("server", server))
-                .execute();
+                .execute(ExecutionOptions.propagate404());
     }
 
     @Override
@@ -869,7 +869,7 @@ public class ServerServiceImpl extends BaseComputeServices implements ServerServ
         share.put("share_id", shareId);
         if (tag != null)
             share.put("tag", tag);
-        return post(NovaServerShare.class, uri("/servers/%s/shares", serverId)).entity(JsonBody.of("share", share)).execute();
+        return post(NovaServerShare.class, uri("/servers/%s/shares", serverId)).entity(JsonBody.of("share", share)).execute(ExecutionOptions.propagate404());
     }
 
     @Override

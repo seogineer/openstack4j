@@ -5,6 +5,7 @@ import static org.openstack4j.openstack.storage.block.internal.BlockStorageMicro
 import java.util.List;
 
 import org.openstack4j.api.storage.ext.BlockStorageServiceService;
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.model.storage.block.ext.Service;
 import org.openstack4j.openstack.storage.block.domain.ext.ExtService.Services;
 import java.util.Collections;
@@ -79,7 +80,7 @@ public class BlockStorageServiceServiceImpl extends BaseBlockStorageServices imp
     @Override
     public List<? extends ServiceLogLevel> getLog(String binary, String server, String prefix) {
         requireMicroVersion("Service log levels", V(32));
-        CinderServiceLogLevels levels = put(CinderServiceLogLevels.class, uri("/os-services/get-log")).entity(JsonBody.of(logBody(null, binary, server, prefix))).execute();
+        CinderServiceLogLevels levels = put(CinderServiceLogLevels.class, uri("/os-services/get-log")).entity(JsonBody.of(logBody(null, binary, server, prefix))).execute(ExecutionOptions.propagate404());
         return levels == null ? Collections.emptyList() : levels.getLevels();
     }
 

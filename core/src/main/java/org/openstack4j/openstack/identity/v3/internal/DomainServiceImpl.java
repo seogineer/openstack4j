@@ -1,5 +1,6 @@
 package org.openstack4j.openstack.identity.v3.internal;
 
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.openstack.internal.microversion.JsonBody;
 import org.openstack4j.openstack.identity.v3.domain.KeystoneDomainConfig;
 import java.util.Map;
@@ -102,12 +103,12 @@ public class DomainServiceImpl extends BaseIdentityServices implements DomainSer
 
     @Override
     public Map<String, Map<String, Object>> createConfig(String domainId, Map<String, Map<String, Object>> config) {
-        return groups(put(KeystoneDomainConfig.class, uri("/domains/%s/config", domainId)).entity(JsonBody.of("config", config)).execute());
+        return groups(put(KeystoneDomainConfig.class, uri("/domains/%s/config", domainId)).entity(JsonBody.of("config", config)).execute(ExecutionOptions.propagate404()));
     }
 
     @Override
     public Map<String, Map<String, Object>> updateConfig(String domainId, Map<String, Map<String, Object>> config) {
-        return groups(patch(KeystoneDomainConfig.class, uri("/domains/%s/config", domainId)).entity(JsonBody.of("config", config)).execute());
+        return groups(patch(KeystoneDomainConfig.class, uri("/domains/%s/config", domainId)).entity(JsonBody.of("config", config)).execute(ExecutionOptions.propagate404()));
     }
 
     @Override

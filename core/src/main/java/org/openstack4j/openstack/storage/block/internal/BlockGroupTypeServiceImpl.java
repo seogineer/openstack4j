@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.model.common.ActionResponse;
 import org.openstack4j.openstack.internal.microversion.JsonBody;
 import org.openstack4j.openstack.internal.microversion.MicroVersions;
@@ -46,7 +47,7 @@ public class BlockGroupTypeServiceImpl extends BaseBlockStorageServices implemen
         if (description != null) body.put("description", description);
         if (isPublic != null) body.put("is_public", isPublic);
         if (groupSpecs != null) body.put("group_specs", groupSpecs);
-        return post(CinderGroupType.class, uri("/group_types")).entity(JsonBody.of("group_type", body)).execute();
+        return post(CinderGroupType.class, uri("/group_types")).entity(JsonBody.of("group_type", body)).execute(ExecutionOptions.propagate404());
     }
 
     @Override
@@ -57,7 +58,7 @@ public class BlockGroupTypeServiceImpl extends BaseBlockStorageServices implemen
         if (name != null) body.put("name", name);
         if (description != null) body.put("description", description);
         if (isPublic != null) body.put("is_public", isPublic);
-        return put(CinderGroupType.class, uri("/group_types/%s", groupTypeId)).entity(JsonBody.of("group_type", body)).execute();
+        return put(CinderGroupType.class, uri("/group_types/%s", groupTypeId)).entity(JsonBody.of("group_type", body)).execute(ExecutionOptions.propagate404());
     }
 
     @Override
@@ -77,7 +78,7 @@ public class BlockGroupTypeServiceImpl extends BaseBlockStorageServices implemen
     public Map<String, String> setGroupSpecs(String groupTypeId, Map<String, String> groupSpecs) {
         requireMicroVersion("Group types", V(11));
         CinderGroupSpecs result = post(CinderGroupSpecs.class, uri("/group_types/%s/group_specs", Objects.requireNonNull(groupTypeId)))
-                .entity(JsonBody.of("group_specs", Objects.requireNonNull(groupSpecs))).execute();
+                .entity(JsonBody.of("group_specs", Objects.requireNonNull(groupSpecs))).execute(ExecutionOptions.propagate404());
         return result == null || result.getGroupSpecs() == null ? Collections.emptyMap() : result.getGroupSpecs();
     }
 
@@ -94,7 +95,7 @@ public class BlockGroupTypeServiceImpl extends BaseBlockStorageServices implemen
     public String updateGroupSpec(String groupTypeId, String key, String value) {
         requireMicroVersion("Group types", V(11));
         Map<String, String> one = put(HashMap.class, uri("/group_types/%s/group_specs/%s", Objects.requireNonNull(groupTypeId), Objects.requireNonNull(key)))
-                .entity(JsonBody.of(Collections.singletonMap(key, value))).execute();
+                .entity(JsonBody.of(Collections.singletonMap(key, value))).execute(ExecutionOptions.propagate404());
         return one == null ? null : one.get(key);
     }
 

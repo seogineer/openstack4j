@@ -278,3 +278,26 @@ sed -i -E \
 
 - Neutron `netQosPolicy()`·`netQosPolicyBandwidthLimitRule()` 의 `create`·`update` 는 404 응답에 `null` 대신 상태 404 의 `ResponseException` 을 던집니다. 결과를 `null` 로 검사하던 코드는 예외를 처리하도록 바꾸세요.
 - 값이 없는 `ExtraDhcpOptCreate` 는 이제 `"opt_value": null` 로 나갑니다(이전에는 키가 빠져 400). port update 에서는 이름과 IP 버전이 같은 옵션이 삭제되므로, 값을 빠뜨린 옵션을 넘기지 않도록 주의하세요.
+
+# 4.17 → 4.18
+
+아래 메서드는 404 응답에 `null`·빈 Map·빈 목록 대신 상태 404 의 `ResponseException` 을 던집니다. 결과가 비었는지 검사하던 코드는 예외를 처리하도록 바꾸세요.
+
+- Cinder(`blockStorage()`):
+  - `volumes()`: `setMetadata`·`replaceMetadata`·`updateMetadataItem`·`imageMetadata`·`setImageMetadata`·`initializeConnection`
+  - `snapshots()`: `setMetadata`·`replaceMetadata`·`updateMetadataItem`
+  - `volumeTypes()`: `create`·`update`·`setExtraSpecs`·`updateExtraSpec`·`createEncryption`·`updateEncryption`
+  - `backups()`: `update`·`importRecord`
+  - `groups()`: `create`·`createFromSource`·`update`·`listReplicationTargets`, `groupSnapshots().create`, `groupTypes()`: `create`·`update`·`setGroupSpecs`·`updateGroupSpec`
+  - `attachments()`·`qosSpecs()`: `create`·`update`, `volumeTransfers()`: `create`·`accept`
+  - `manageableVolumes().manage`, `manageableSnapshots().manage`, `clusters()`: `enable`·`disable`, `defaultTypes().set`, `quotaSets().updateQuotaClass`, `services().getLog`, `workers().cleanup`
+- Keystone(`identity()`, v3):
+  - `applicationCredentials().create`, `trusts().create`, `domains()`: `createConfig`·`updateConfig`, `projects().replaceTags`, `roles().createImpliedRole`
+  - `endpointFilter()`: `createEndpointGroup`·`updateEndpointGroup`, `limits().update`, `registeredLimits().update`
+  - `federation()`: `identityProviders()` 의 `create`·`update`·`createProtocol`·`updateProtocol`, `mappings()`·`serviceProviders()` 의 `create`·`update`
+  - `oauth1()`: `createConsumer`·`updateConsumer`·`authorize`, `oauth2().token`
+- Nova(`compute()`): `servers()`: `setMetadata`·`remoteConsole`·`updatePinnedAvailabilityZone`·`attachShare`, `servers().interfaces().attachToNetwork`, `services()`: `update`·`disableWithReason`, `assistedVolumeSnapshots().create`
+- Neutron: `floatingip().portForwarding().update`
+- 알람 `update`(Ceilometer·Aodh)와 `telemetry().meters().putSamples` 는 이전에 404 를 무시했습니다. Murano `actions().cast` 는 이전에 `NullPointerException` 이었습니다.
+
+Heat `templates().validateTemplate(...)`·`validateTemplateByURL(...)` 은 404 에 예외를 던지지 않고 `isValid()==false` 와 오류 메시지를 돌려줍니다(이전에는 검증 성공).

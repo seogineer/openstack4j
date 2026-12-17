@@ -1,5 +1,6 @@
 package org.openstack4j.openstack.storage.block.internal;
 
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.openstack.internal.MicroVersion;
 
 import static org.openstack4j.openstack.storage.block.internal.BlockStorageMicroVersions.V;
@@ -124,14 +125,14 @@ public class BlockVolumeSnapshotServiceImpl extends BaseBlockStorageServices imp
     public Map<String, String> setMetadata(String snapshotId, Map<String, String> metadata) {
         Objects.requireNonNull(snapshotId);
         Objects.requireNonNull(metadata);
-        return metadataOf(post(CinderMetadata.class, uri("/snapshots/%s/metadata", snapshotId)).entity(JsonBody.of("metadata", metadata)).execute());
+        return metadataOf(post(CinderMetadata.class, uri("/snapshots/%s/metadata", snapshotId)).entity(JsonBody.of("metadata", metadata)).execute(ExecutionOptions.propagate404()));
     }
 
     @Override
     public Map<String, String> replaceMetadata(String snapshotId, Map<String, String> metadata) {
         Objects.requireNonNull(snapshotId);
         Objects.requireNonNull(metadata);
-        return metadataOf(put(CinderMetadata.class, uri("/snapshots/%s/metadata", snapshotId)).entity(JsonBody.of("metadata", metadata)).execute());
+        return metadataOf(put(CinderMetadata.class, uri("/snapshots/%s/metadata", snapshotId)).entity(JsonBody.of("metadata", metadata)).execute(ExecutionOptions.propagate404()));
     }
 
     private static Map<String, String> metadataOf(CinderMetadata result) {
@@ -151,7 +152,7 @@ public class BlockVolumeSnapshotServiceImpl extends BaseBlockStorageServices imp
         Objects.requireNonNull(snapshotId);
         Objects.requireNonNull(key);
         CinderMetadataItem item = put(CinderMetadataItem.class, uri("/snapshots/%s/metadata/%s", snapshotId, key))
-                .entity(JsonBody.of("meta", Collections.singletonMap(key, value))).execute();
+                .entity(JsonBody.of("meta", Collections.singletonMap(key, value))).execute(ExecutionOptions.propagate404());
         return item == null ? null : item.value();
     }
 

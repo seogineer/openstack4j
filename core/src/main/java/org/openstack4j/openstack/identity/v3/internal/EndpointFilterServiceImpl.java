@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.Objects;
 
 import org.openstack4j.api.identity.v3.EndpointFilterService;
+import org.openstack4j.core.transport.ExecutionOptions;
 import org.openstack4j.model.common.ActionResponse;
 import org.openstack4j.model.identity.v3.Endpoint;
 import org.openstack4j.model.identity.v3.EndpointGroup;
@@ -42,12 +43,12 @@ public class EndpointFilterServiceImpl extends BaseIdentityServices implements E
     @Override
     public EndpointGroup createEndpointGroup(String name, String description, Map<String, Object> filters) {
         return post(KeystoneEndpointGroup.class, "/OS-EP-FILTER/endpoint_groups")
-                .entity(JsonBody.of("endpoint_group", group(Objects.requireNonNull(name, "name"), description, Objects.requireNonNull(filters)))).execute();
+                .entity(JsonBody.of("endpoint_group", group(Objects.requireNonNull(name, "name"), description, Objects.requireNonNull(filters)))).execute(ExecutionOptions.propagate404());
     }
 
     @Override
     public EndpointGroup updateEndpointGroup(String id, String name, String description, Map<String, Object> filters) {
-        return patch(KeystoneEndpointGroup.class, GROUPS, id(id)).entity(JsonBody.of("endpoint_group", group(name, description, filters))).execute();
+        return patch(KeystoneEndpointGroup.class, GROUPS, id(id)).entity(JsonBody.of("endpoint_group", group(name, description, filters))).execute(ExecutionOptions.propagate404());
     }
 
     @Override public ActionResponse deleteEndpointGroup(String id) { return deleteWithResponse(GROUPS, id(id)).execute(); }
