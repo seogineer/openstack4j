@@ -13,12 +13,14 @@ jobs:
       matrix:
         java-version: [ 17, 21, 25 ]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: ${{ matrix.java-version }}
           cache: maven
+      - name: Download Maven
+        run: .github/scripts/download-maven.sh
       - name: Build and test
         run: ./mvnw -B --no-transfer-progress install
       - name: Verify packaged artifacts
