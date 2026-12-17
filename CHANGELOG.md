@@ -1,3 +1,7 @@
+## 4.17.0
+
+- Neutron `netQosPolicy().create(policy)` 가 404(qos extension 꺼짐)에 `null` 을 돌려주던 문제를 고침 — 이제 상태 404 의 `ResponseException` 을 던짐. `get`·`list`·`update`·`delete` 의 404 동작은 이전과 같음
+
 ## 4.16.0
 
 - GBP `PolicyRule.isEnabled()` 가 `enabled` 대신 `shared` 값을 돌려주던 문제를 고침 — `get()`·`list()` 로 받은 규칙을 `update()` 하면 요청 본문의 `enabled` 에 `shared` 값이 실려, `enabled=true`·`shared=false` 이면 `"enabled": false` 가 나가 규칙이 꺼지고 `enabled=false`·`shared=true` 이면 반대로 켜질 수 있었음. 응답에 `enabled` 만 있고 `shared` 가 없으면 `isEnabled()` 가 `NullPointerException` 이었음. `builder` 로만 만든 객체가 `enabled`·`shared` 를 항상 `false` 로 보내는 것은 이전과 같음

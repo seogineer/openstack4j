@@ -38,9 +38,11 @@ public interface NetQosPolicyService extends RestService {
     NetQosPolicy update(NetQosPolicyUpdate netQosPolicy);
 
     /**
-     * Create the current network qos policy for the current tenant back to defaults
+     * Creates a network qos policy
      *
-     * @return NetQosPolicy the response object
+     * @param netQosPolicy the net qos policy to create
+     * @return the created network qos policy
+     * @throws org.openstack4j.api.exceptions.ResponseException with status 404 when the qos extension is not enabled
      */
     NetQosPolicy create(NetQosPolicy netQosPolicy);
 
