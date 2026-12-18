@@ -1,5 +1,6 @@
 ## 4.19.0
 
+- Swift 컨테이너·객체 이름을 라이브러리가 percent 인코딩함(객체 이름의 `/` 는 그대로). 이전에는 이름을 경로에 그대로 넣어 `#` 뒤가 잘리거나 `?` 뒤가 query 가 되어 다른 객체를 다뤘고, `%` 가 든 이름은 httpclient·http-connector 에서 요청을 보내지 못했고, httpclient 는 한글 이름을 `??` 로 보냈음. 빈 이름, `/` 가 든 컨테이너 이름, `.`·`..` 조각이 든 이름은 `IllegalArgumentException`. `X-Copy-From` 헤더도 인코딩함
 - 로드밸런서 통계의 `total_connections` 가 `Integer` 범위(약 21억)를 넘으면 응답을 읽지 못해 `stats(...)` 호출 전체가 실패하던 문제를 고침. 대상: Octavia `loadBalancerV2().stats`·`listenerV2().stats`, Neutron LBaaS v2 `loadbalancer().stats`, LBaaS v1 `lbPool().stats`. 새 메서드 `getTotalConnectionsLong()` 이 `Long` 으로 값을 줌. `getTotalConnections()` 는 deprecated 이고, 값이 `Integer` 범위를 넘으면 `ArithmeticException` 을 던짐
 
 ## 4.18.0
