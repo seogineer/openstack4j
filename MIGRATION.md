@@ -320,3 +320,7 @@ Heat `templates().validateTemplate(...)`·`validateTemplateByURL(...)` 은 404 �
 서버가 404 를 주지 않는 경우는 이전과 같습니다. 예를 들어 Keystone 은 없는 identity provider 의 `protocols` 에도 200 과 빈 목록을 돌려줍니다.
 
 id·key 로 하나를 찾는 조회(`get(id)`, `metadataItem`, `extraSpec`, `getDefault`, `configOption`, `encryption` 등)는 이전처럼 `null` 을 돌려줍니다. CloudKitty `dataframes`·`scope` 조회도 서버가 "결과 없음"을 404 로 답하므로 이전과 같습니다.
+
+# 4.18 → 4.19
+
+로드밸런서 통계(`LoadBalancerV2Stats`·`LbPoolStats`)의 `getTotalConnections()` 는 deprecated 입니다. `getTotalConnectionsLong()` 으로 바꾸세요. 누적 연결 수가 `Integer` 범위를 넘으면 `getTotalConnections()` 는 `ArithmeticException` 을 던집니다. 이전에는 이 경우 `stats(...)` 호출이 응답을 읽지 못해 실패했습니다. 이 두 인터페이스를 직접 구현한 코드는 바꾸지 않아도 됩니다. `getTotalConnectionsLong()` 의 기본 구현이 `getTotalConnections()` 의 값을 씁니다.

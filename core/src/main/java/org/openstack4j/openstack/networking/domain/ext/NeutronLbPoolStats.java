@@ -13,7 +13,7 @@ public class NeutronLbPoolStats implements LbPoolStats {
     @JsonProperty("bytes_out")
     private Long bytesOut;
     @JsonProperty("total_connections")
-    private Integer totalConnections;
+    private Long totalConnections;
     @JsonProperty("active_connections")
     private Integer activeConnections;
 
@@ -36,8 +36,14 @@ public class NeutronLbPoolStats implements LbPoolStats {
     /**
      * {@inheritDoc}
      */
+    @Deprecated
     @Override
     public Integer getTotalConnections() {
+        return totalConnections == null ? null : Math.toIntExact(totalConnections);
+    }
+
+    @Override
+    public Long getTotalConnectionsLong() {
         return totalConnections;
     }
 

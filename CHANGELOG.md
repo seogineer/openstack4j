@@ -1,3 +1,7 @@
+## 4.19.0
+
+- 로드밸런서 통계의 `total_connections` 가 `Integer` 범위(약 21억)를 넘으면 응답을 읽지 못해 `stats(...)` 호출 전체가 실패하던 문제를 고침. 대상: Octavia `loadBalancerV2().stats`·`listenerV2().stats`, Neutron LBaaS v2 `loadbalancer().stats`, LBaaS v1 `lbPool().stats`. 새 메서드 `getTotalConnectionsLong()` 이 `Long` 으로 값을 줌. `getTotalConnections()` 는 deprecated 이고, 값이 `Integer` 범위를 넘으면 `ArithmeticException` 을 던짐
+
 ## 4.18.0
 
 - 포크가 추가한 Cinder·Keystone·Nova·Neutron API 의 생성·수정·동작 호출 76개가 404 에 `null` 이나 빈 값을 돌려주던 문제를 고침 — 이제 README 의 404 규칙대로 상태 404 의 `ResponseException` 을 던짐. 대상 메서드는 MIGRATION 참고. 원본에서 이어받은 생성·수정 API 는 아래 네 종류를 빼고 이전과 같음
