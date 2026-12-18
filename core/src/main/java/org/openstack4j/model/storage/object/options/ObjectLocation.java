@@ -2,6 +2,8 @@ package org.openstack4j.model.storage.object.options;
 
 import java.util.Objects;
 
+import org.openstack4j.openstack.storage.object.internal.SwiftNames;
+
 /**
  * Holds location information for an Object (Container and Object name including path)
  *
@@ -34,7 +36,8 @@ public final class ObjectLocation {
         return objectName;
     }
 
+    /** @return the percent-encoded request path {@code /container/object} */
     public String getURI() {
-        return String.format("/%s/%s", containerName, objectName);
+        return "/" + SwiftNames.container(containerName) + "/" + SwiftNames.object(objectName);
     }
 }

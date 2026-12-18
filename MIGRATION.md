@@ -324,3 +324,9 @@ id·key 로 하나를 찾는 조회(`get(id)`, `metadataItem`, `extraSpec`, `get
 # 4.18 → 4.19
 
 로드밸런서 통계(`LoadBalancerV2Stats`·`LbPoolStats`)의 `getTotalConnections()` 는 deprecated 입니다. `getTotalConnectionsLong()` 으로 바꾸세요. 누적 연결 수가 `Integer` 범위를 넘으면 `getTotalConnections()` 는 `ArithmeticException` 을 던집니다. 이전에는 이 경우 `stats(...)` 호출이 응답을 읽지 못해 실패했습니다. 이 두 인터페이스를 직접 구현한 코드는 바꾸지 않아도 됩니다. `getTotalConnectionsLong()` 의 기본 구현이 `getTotalConnections()` 의 값을 씁니다.
+
+Swift(`objectStorage()`)의 컨테이너·객체 이름은 Swift 에 저장된 이름 그대로 넘기세요. 라이브러리가 이름을 percent 인코딩합니다. 미리 인코딩한 이름(`p%20q`)은 `%` 가 다시 인코딩되어 문자 그대로 `p%20q` 라는 이름을 찾습니다. `ObjectLocation.getURI()` 도 인코딩한 경로를 돌려줍니다. 아래 이름은 요청을 보내지 않고 `IllegalArgumentException` 을 던집니다.
+
+- 빈 컨테이너 이름, 빈 객체 이름(이전에는 `/c/` 로 컨테이너를 다뤘음)
+- `/` 가 든 컨테이너 이름
+- `.`·`..` 인 컨테이너 이름, `.`·`..` 조각이 든 객체 이름(`a/../b`). okhttp 는 이 조각을 경로 규칙대로 해석해 다른 경로로 보냈음

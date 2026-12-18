@@ -64,7 +64,7 @@ public class ObjectStorageContainerServiceImpl extends BaseObjectStorageService 
     @Override
     public ActionResponse create(String name, CreateUpdateContainerOptions options) {
         Objects.requireNonNull(name);
-        return put(ActionResponse.class, URI_SEP, name).headers(options != null ? options.getOptions(): null).execute();
+        return put(ActionResponse.class, URI_SEP, SwiftNames.container(name)).headers(options != null ? options.getOptions(): null).execute();
     }
 
     /**
@@ -85,7 +85,7 @@ public class ObjectStorageContainerServiceImpl extends BaseObjectStorageService 
     public ActionResponse update(String name, CreateUpdateContainerOptions options) {
         Objects.requireNonNull(name);
 
-        return post(ActionResponse.class, URI_SEP, name)
+        return post(ActionResponse.class, URI_SEP, SwiftNames.container(name))
                 .headers(options != null ? options.getOptions(): null)
                 .execute();
     }
@@ -96,7 +96,7 @@ public class ObjectStorageContainerServiceImpl extends BaseObjectStorageService 
     @Override
     public ActionResponse delete(String name) {
         Objects.requireNonNull(name);
-        HttpResponse resp = delete(Void.class, URI_SEP, name).executeWithResponse();
+        HttpResponse resp = delete(Void.class, URI_SEP, SwiftNames.container(name)).executeWithResponse();
 
         try {
             if (resp.getStatus() == 409)
@@ -114,7 +114,7 @@ public class ObjectStorageContainerServiceImpl extends BaseObjectStorageService 
     @Override
     public Map<String, String> getMetadata(String name) {
         Objects.requireNonNull(name);
-        HttpResponse resp = head(Void.class, URI_SEP, name).executeWithResponse();
+        HttpResponse resp = head(Void.class, URI_SEP, SwiftNames.container(name)).executeWithResponse();
         try {
             return MapWithoutMetaPrefixFunction.INSTANCE.apply(resp.headers());
         } finally {
@@ -142,7 +142,7 @@ public class ObjectStorageContainerServiceImpl extends BaseObjectStorageService 
         Objects.requireNonNull(name);
         Objects.requireNonNull(metadata);
 
-        return isResponseSuccess(post(Void.class, URI_SEP, name)
+        return isResponseSuccess(post(Void.class, URI_SEP, SwiftNames.container(name))
                 .headers(MetadataToHeadersFunction.create(prefix).apply(metadata))
                 .executeWithResponse(), 204);
     }
