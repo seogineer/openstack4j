@@ -25,9 +25,9 @@ jobs:
       - name: Download Maven
         run: .github/scripts/download-maven.sh
       - name: Set version from tag
-        run: ./mvnw -B -q versions:set -DnewVersion="${GITHUB_REF_NAME#v}" -DgenerateBackupPoms=false -DprocessAllModules=true
+        run: .github/scripts/mvn-retry.sh -B -q versions:set -DnewVersion="${GITHUB_REF_NAME#v}" -DgenerateBackupPoms=false -DprocessAllModules=true
       - name: Build, sign and publish to Maven Central
-        run: ./mvnw -B --no-transfer-progress -Prelease deploy
+        run: .github/scripts/mvn-retry.sh -B --no-transfer-progress -Prelease deploy
         env:
           CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
           CENTRAL_TOKEN: ${{ secrets.CENTRAL_TOKEN }}
