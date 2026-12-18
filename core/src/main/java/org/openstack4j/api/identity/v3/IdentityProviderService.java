@@ -52,7 +52,7 @@ public interface IdentityProviderService extends RestService {
      * Lists the protocols of an identity provider.
      *
      * @param idpId the idp id
-     * @return the result
+     * @return the result; Keystone answers an empty list, not 404, when the identity provider does not exist
      */
     List<? extends FederationProtocol> protocols(String idpId);
 
