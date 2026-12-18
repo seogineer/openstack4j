@@ -22,10 +22,11 @@ jobs:
       - name: Download Maven
         run: .github/scripts/download-maven.sh
       - name: Build and test
-        run: ./mvnw -B --no-transfer-progress install
+        run: .github/scripts/mvn-retry.sh -B --no-transfer-progress install
       - name: Verify packaged artifacts
         run: .github/scripts/verify-artifacts.sh
       - name: Spring Boot 3 smoke test
         run: |
-          VERSION=$(./mvnw -q help:evaluate -Dexpression=project.version -DforceStdout)
-          ./mvnw -B --no-transfer-progress -f examples/spring-boot-smoke verify -Dopenstack4j.version="$VERSION"
+          .github/scripts/mvn-retry.sh -B -q help:evaluate -Dexpression=project.version -Doutput="$RUNNER_TEMP/version.txt"
+          VERSION=$(cat "$RUNNER_TEMP/version.txt")
+          .github/scripts/mvn-retry.sh -B --no-transfer-progress -f examples/spring-boot-smoke verify -Dopenstack4j.version="$VERSION"
