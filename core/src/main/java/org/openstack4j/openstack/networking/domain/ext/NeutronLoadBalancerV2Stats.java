@@ -20,7 +20,7 @@ public class NeutronLoadBalancerV2Stats implements LoadBalancerV2Stats {
     private Long bytesOut;
 
     @JsonProperty("total_connections")
-    private Integer totalConnections;
+    private Long totalConnections;
 
     @JsonProperty("active_connections")
     private Integer activeConnections;
@@ -44,8 +44,14 @@ public class NeutronLoadBalancerV2Stats implements LoadBalancerV2Stats {
     /**
      * {@inheritDoc}
      */
+    @Deprecated
     @Override
     public Integer getTotalConnections() {
+        return totalConnections == null ? null : Math.toIntExact(totalConnections);
+    }
+
+    @Override
+    public Long getTotalConnectionsLong() {
         return totalConnections;
     }
 
