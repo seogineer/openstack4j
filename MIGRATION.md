@@ -317,4 +317,6 @@ Heat `templates().validateTemplate(...)`·`validateTemplateByURL(...)` 은 404 �
 - Nova(`compute()`): `servers()`: `listVolumeAttachments`·`topology`·`ips`·`diagnosticsStandard`·`migrations`·`shares`, `hypervisors().listSummary`, `instanceUsageAuditLogs().list`
 - Neutron: `autoAllocatedTopology().validate`
 
+서버가 404 를 주지 않는 경우는 이전과 같습니다. 예를 들어 Keystone 은 없는 identity provider 의 `protocols` 에도 200 과 빈 목록을 돌려줍니다.
+
 id·key 로 하나를 찾는 조회(`get(id)`, `metadataItem`, `extraSpec`, `getDefault`, `configOption`, `encryption` 등)는 이전처럼 `null` 을 돌려줍니다. CloudKitty `dataframes`·`scope` 조회도 서버가 "결과 없음"을 404 로 답하므로 이전과 같습니다.
